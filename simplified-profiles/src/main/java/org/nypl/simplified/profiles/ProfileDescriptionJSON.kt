@@ -34,7 +34,7 @@ import java.util.UUID
 
 object ProfileDescriptionJSON {
 
-  const val DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS = 30_000
+  const val DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS = 15_000
 
   private fun standardDateFormatter(): DateTimeFormatter {
     return DateTimeFormatterBuilder()

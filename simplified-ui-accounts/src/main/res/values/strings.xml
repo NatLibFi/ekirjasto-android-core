@@ -81,12 +81,15 @@
   <string name="accountAudiobooksSkipBackwards">Audiobook skip backwards</string>
   <string name="accountAudiobooksSkipForwards">Audiobook skip forwards</string>
   <string name="accountAudiobooksSkipTitle">Choose skip interval</string>
-  <string-array name="accountAudiobooksSkipEntries">
-    <item>15 seconds</item>
-    <item>30 seconds</item>
-    <item>45 seconds</item>
-    <item>1 minute</item>
-  </string-array>
+  <string name="accountAudiobooksSkip10Seconds">10 seconds</string>
+  <string name="accountAudiobooksSkip15Seconds">15 seconds</string>
+  <string name="accountAudiobooksSkip30Seconds">30 seconds</string>
+  <string name="accountAudiobooksSkip45Seconds">45 seconds</string>
+  <string name="accountAudiobooksSkip60Seconds">60 seconds</string>
+  <string name="accountResetPreferencesTitle">Reset preferences?</string>
+  <string name="accountResetPreferencesMessage">Your language will be reset to Finnish, audiobook skip times to 15 seconds, and font size to 100%.</string>
+  <string name="accountResetPreferencesConfirm">Reset</string>
+  <string name="accountResetPreferencesCancel">Cancel</string>
   <string name="account_accessibility_statement">Accessibility Statement</string>
   <string name="account_about_app">About App</string>
   <string name="account_sync_bookmarks_statement">Save your reading position and bookmarks to all your other devices</string>
