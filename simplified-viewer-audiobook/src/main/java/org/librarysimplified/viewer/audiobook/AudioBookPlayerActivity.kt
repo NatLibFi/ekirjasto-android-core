@@ -24,7 +24,6 @@ import org.librarysimplified.audiobook.manifest.api.PlayerMillisecondsReadingOrd
 import org.librarysimplified.audiobook.views.PlayerBookmarkModel
 import org.librarysimplified.audiobook.views.PlayerModel
 import org.librarysimplified.audiobook.views.PlayerModelState
-import org.librarysimplified.audiobook.views.PlayerPlaybackRateFragment
 import org.librarysimplified.audiobook.views.PlayerSleepTimerFragment
 import org.librarysimplified.audiobook.views.PlayerTOCFragment
 import org.librarysimplified.audiobook.views.PlayerViewCommand
@@ -505,8 +504,9 @@ class AudioBookPlayerActivity : AppCompatActivity() {
         this.switchFragment(EkirjaPlayerFragment())
       PlayerViewCommand.PlayerViewNavigationSleepMenuOpen ->
         this.popupFragment(PlayerSleepTimerFragment())
-      PlayerViewCommand.PlayerViewNavigationPlaybackRateMenuOpen ->
-        this.popupFragment(PlayerPlaybackRateFragment())
+      PlayerViewCommand.PlayerViewNavigationPlaybackRateMenuOpen -> {
+        // No longer used.
+      }
       PlayerViewCommand.PlayerViewNavigationCloseAll ->
         this.close()
       PlayerViewCommand.PlayerViewCoverImageChanged,

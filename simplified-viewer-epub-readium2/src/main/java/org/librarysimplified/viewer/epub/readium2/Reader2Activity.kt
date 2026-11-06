@@ -29,9 +29,6 @@ import org.librarysimplified.r2.api.SR2ControllerType
 import org.librarysimplified.r2.api.SR2Event
 import org.librarysimplified.r2.api.SR2Event.SR2BookmarkEvent.SR2BookmarkCreated
 import org.librarysimplified.r2.api.SR2Event.SR2BookmarkEvent.SR2BookmarkDeleted
-import org.librarysimplified.r2.api.SR2PageNumberingMode
-import org.librarysimplified.r2.api.SR2ScrollingMode.SCROLLING_MODE_CONTINUOUS
-import org.librarysimplified.r2.api.SR2ScrollingMode.SCROLLING_MODE_PAGINATED
 import org.librarysimplified.r2.vanilla.SR2Controllers
 import org.librarysimplified.r2.views.SR2Fragment
 import org.librarysimplified.r2.views.SR2ReaderFragment
@@ -362,19 +359,6 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
             rawBookAsset
         }
 
-      /*
-       * Configure the global reader model and create the controller.
-       */
-
-      SR2ReaderModel.scrollMode =
-        if (this.accessibilityService.spokenFeedbackEnabled) {
-          SCROLLING_MODE_CONTINUOUS
-        } else {
-          SCROLLING_MODE_PAGINATED
-        }
-      SR2ReaderModel.perChapterNumbering =
-        SR2PageNumberingMode.WHOLE_BOOK
-
       SR2ReaderModel.controllerCreate(
         context = this.application,
         contentProtections = contentProtections,
@@ -513,7 +497,10 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
         this.profilesController.profileUpdate { current ->
           current.copy(
             preferences = current.preferences.copy(
-              readerPreferences = Reader2Themes.fromSR2(event.theme)
+              readerPreferences = Reader2Themes.fromSR2(
+                existing = current.preferences.readerPreferences,
+                theme = event.theme
+              )
             )
           )
         }
@@ -557,6 +544,8 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
         Unit
       }
 
+      is SR2Event.SR2PageSetRecalculating,
+      is SR2Event.SR2PageSetRecalculationFinished,
       is SR2Event.SR2CommandEvent,
       is SR2Event.SR2Error.SR2ChapterNonexistent,
       is SR2Event.SR2Error.SR2WebViewInaccessible,

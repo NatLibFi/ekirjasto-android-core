@@ -52,5 +52,11 @@ data class ProfilePreferences(
 
   /** @return `true` if the debug settings should be visible. */
 
-  val showDebugSettings: Boolean = false
+  val showDebugSettings: Boolean = false,
+
+  /** @return The forward audiobook skip interval in milliseconds. */
+  val audioBookPlaybackSkipIntervalForwardMs: Long = 30_000L,
+
+  /** @return The backward audiobook skip interval in milliseconds. */
+  val audioBookPlaybackSkipIntervalBackwardMs: Long = 30_000L
 )

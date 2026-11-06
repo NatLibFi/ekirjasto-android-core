@@ -14,9 +14,12 @@ import org.librarysimplified.ui.accounts.R
 import org.nypl.simplified.android.ktx.supportActionBar
 import org.nypl.simplified.listeners.api.FragmentListenerType
 import org.nypl.simplified.listeners.api.fragmentListeners
+import org.librarysimplified.services.api.Services
+import org.nypl.simplified.profiles.controller.api.ProfilesControllerType
 import org.nypl.simplified.ui.accounts.AccountDetailEvent
 import org.slf4j.LoggerFactory
 import org.thepalaceproject.theme.core.PalaceToolbar
+import java.util.concurrent.TimeUnit
 
 class PreferencesFragment : Fragment(R.layout.account_resources) {
   fun create() : PreferencesFragment {
@@ -31,6 +34,8 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
 
   private lateinit var buttonLanguage: Button
   private lateinit var buttonFontSize: Button
+  private lateinit var buttonAudiobookSkipBackwards: Button
+  private lateinit var buttonAudiobookSkipForwards: Button
   private lateinit var switchPreferences: SwitchCompat
 
   private lateinit var toolbar: PalaceToolbar
@@ -40,6 +45,8 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     //Link the layout elements
     this.buttonLanguage = view.findViewById(R.id.buttonLanguage)
     this.buttonFontSize = view.findViewById(R.id.buttonFontSize)
+    this.buttonAudiobookSkipBackwards = view.findViewById(R.id.buttonAudiobookSkipBackwards)
+    this.buttonAudiobookSkipForwards = view.findViewById(R.id.buttonAudiobookSkipForwards)
     this.switchPreferences = view.findViewById(R.id.accountAllowPreferencesCheck)
 
     // Inherit the toolbar
@@ -62,14 +69,25 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
       fontSizeOptions()
     }
 
+    this.buttonAudiobookSkipBackwards.setOnClickListener {
+      audiobookSkipOptions(backwards = true)
+    }
+    this.buttonAudiobookSkipForwards.setOnClickListener {
+      audiobookSkipOptions(backwards = false)
+    }
+
     //Change the availability of the settings buttons based on the switch
     this.switchPreferences.setOnCheckedChangeListener { buttonView, isChecked ->
       if (isChecked) {
         this.buttonFontSize.isEnabled = true
         this.buttonLanguage.isEnabled = true
+        this.buttonAudiobookSkipBackwards.isEnabled = true
+        this.buttonAudiobookSkipForwards.isEnabled = true
       } else {
         this.buttonFontSize.isEnabled = false
         this.buttonLanguage.isEnabled = false
+        this.buttonAudiobookSkipBackwards.isEnabled = false
+        this.buttonAudiobookSkipForwards.isEnabled = false
       }
     }
 
@@ -80,6 +98,36 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     //Have the buttons start in the same state as the switch
     this.buttonLanguage.isEnabled = switchPreferences.isChecked
     this.buttonFontSize.isEnabled = switchPreferences.isChecked
+    this.buttonAudiobookSkipBackwards.isEnabled = switchPreferences.isChecked
+    this.buttonAudiobookSkipForwards.isEnabled = switchPreferences.isChecked
+  }
+
+  private fun audiobookSkipOptions(backwards: Boolean) {
+    val profiles = Services.serviceDirectory().requireService(ProfilesControllerType::class.java)
+    val preferences = profiles.profileCurrent().preferences()
+    val currentMilliseconds = if (backwards) {
+      preferences.audioBookPlaybackSkipIntervalBackwardMs
+    } else {
+      preferences.audioBookPlaybackSkipIntervalForwardMs
+    }
+    val values = arrayOf(15L, 30L, 45L, 60L)
+    val current = values.indexOf(TimeUnit.SECONDS.convert(currentMilliseconds, TimeUnit.MILLISECONDS))
+
+    MaterialAlertDialogBuilder(requireContext())
+      .setTitle(R.string.accountAudiobooksSkipTitle)
+      .setSingleChoiceItems(R.array.accountAudiobooksSkipEntries, current) { dialog, which ->
+        val milliseconds = TimeUnit.MILLISECONDS.convert(values[which], TimeUnit.SECONDS)
+        profiles.profileUpdate { profile ->
+          profile.copy(preferences = profile.preferences.copy(
+            audioBookPlaybackSkipIntervalBackwardMs = if (backwards) milliseconds
+              else profile.preferences.audioBookPlaybackSkipIntervalBackwardMs,
+            audioBookPlaybackSkipIntervalForwardMs = if (!backwards) milliseconds
+              else profile.preferences.audioBookPlaybackSkipIntervalForwardMs
+          ))
+        }
+        dialog.dismiss()
+      }
+      .show()
   }
   //Show a an alert box with all language options
   private fun languageOptions() {

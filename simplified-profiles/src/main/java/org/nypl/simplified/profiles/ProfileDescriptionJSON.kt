@@ -34,6 +34,8 @@ import java.util.UUID
 
 object ProfileDescriptionJSON {
 
+  const val DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS = 30_000
+
   private fun standardDateFormatter(): DateTimeFormatter {
     return DateTimeFormatterBuilder()
       .appendYear(4, 5)
@@ -59,7 +61,11 @@ object ProfileDescriptionJSON {
     file: File,
     mostRecentAccountFallback: AccountID
   ): ProfileDescription {
-    return this.deserializeFromText(jom, FileUtilities.fileReadUTF8(file), mostRecentAccountFallback)
+    return this.deserializeFromText(
+      jom,
+      FileUtilities.fileReadUTF8(file),
+      mostRecentAccountFallback
+    )
   }
 
   /**
@@ -207,6 +213,13 @@ object ProfileDescriptionJSON {
     val isManualLCPPassphraseEnabled =
       JSONParserUtilities.getBooleanDefault(objectNode, "isManualLCPPassphraseEnabled", false)
 
+    val skipForwardInterval = JSONParserUtilities.getIntegerDefault(
+      objectNode, "audioBookPlaybackSkipIntervalForwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
+    )
+    val skipBackwardInterval = JSONParserUtilities.getIntegerDefault(
+      objectNode, "audioBookPlaybackSkipIntervalBackwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
+    )
+
     val mostRecentAccount =
       JSONParserUtilities.getStringOrNull(objectNode, "mostRecentAccount")
         ?.let { AccountID(UUID.fromString(it)) }
@@ -221,7 +234,9 @@ object ProfileDescriptionJSON {
       showDebugSettings = showDebugSettings,
       playbackRates = playbackRates,
       sleepTimers = sleepTimers,
-      isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled
+      isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled,
+      audioBookPlaybackSkipIntervalForwardMs = skipForwardInterval.toLong(),
+      audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong()
     )
   }
 
@@ -257,6 +272,13 @@ object ProfileDescriptionJSON {
     val isManualLCPPassphraseEnabled =
       JSONParserUtilities.getBooleanDefault(objectNode, "isManualLCPPassphraseEnabled", false)
 
+    val skipForwardInterval = JSONParserUtilities.getIntegerDefault(
+      objectNode, "audioBookPlaybackSkipIntervalForwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
+    )
+    val skipBackwardInterval = JSONParserUtilities.getIntegerDefault(
+      objectNode, "audioBookPlaybackSkipIntervalBackwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
+    )
+
     val mostRecentAccount =
       JSONParserUtilities.getStringOrNull(objectNode, "mostRecentAccount")
         ?.let { AccountID(UUID.fromString(it)) }
@@ -270,7 +292,9 @@ object ProfileDescriptionJSON {
       hasSeenLibrarySelectionScreen = true,
       playbackRates = playbackRates,
       sleepTimers = sleepTimers,
-      isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled
+      isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled,
+      audioBookPlaybackSkipIntervalForwardMs = skipForwardInterval.toLong(),
+      audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong()
     )
   }
 
@@ -330,6 +354,13 @@ object ProfileDescriptionJSON {
     val isManualLCPPassphraseEnabled =
       JSONParserUtilities.getBooleanDefault(preferencesNode, "isManualLCPPassphraseEnabled", false)
 
+    val skipForwardInterval = JSONParserUtilities.getIntegerDefault(
+      preferencesNode, "audioBookPlaybackSkipIntervalForwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
+    )
+    val skipBackwardInterval = JSONParserUtilities.getIntegerDefault(
+      preferencesNode, "audioBookPlaybackSkipIntervalBackwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
+    )
+
     val preferences =
       ProfilePreferences(
         dateOfBirth = this.someOrNull(dateOfBirth),
@@ -339,7 +370,9 @@ object ProfileDescriptionJSON {
         hasSeenLibrarySelectionScreen = true,
         playbackRates = playbackRates,
         sleepTimers = sleepTimers,
-        isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled
+        isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled,
+        audioBookPlaybackSkipIntervalForwardMs = skipForwardInterval.toLong(),
+        audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong()
       )
 
     val attributeMap = mutableMapOf<String, String>()
@@ -393,7 +426,17 @@ object ProfileDescriptionJSON {
     )
 
     return map.mapValues { entry ->
-      PlayerPlaybackRate.valueOf(entry.value)
+      val speed = when (entry.value) {
+        "HALF_TIME" -> 0.5
+        "NORMAL_TIME" -> 1.0
+        "ONE_AND_QUARTER_TIME" -> 1.25
+        "ONE_AND_HALF_TIME" -> 1.5
+        "DOUBLE_TIME" -> 2.0
+        "TWO_AND_HALF_TIME" -> 2.5
+        "TRIPLE_TIME" -> 3.0
+        else -> entry.value.toDoubleOrNull()
+      } ?: 1.0
+      PlayerPlaybackRate(speed)
     }
   }
 
@@ -487,6 +530,8 @@ object ProfileDescriptionJSON {
     output.put("isManualLCPPassphraseEnabled", preferences.isManualLCPPassphraseEnabled)
     output.put("hasSeenLibrarySelectionScreen", preferences.hasSeenLibrarySelectionScreen)
     output.put("showDebugSettings", preferences.showDebugSettings)
+    output.put("audioBookPlaybackSkipIntervalForwardMs", preferences.audioBookPlaybackSkipIntervalForwardMs)
+    output.put("audioBookPlaybackSkipIntervalBackwardMs", preferences.audioBookPlaybackSkipIntervalBackwardMs)
     output.put("mostRecentAccount", preferences.mostRecentAccount.uuid.toString())
 
     output.set<ObjectNode>(
@@ -521,7 +566,7 @@ object ProfileDescriptionJSON {
   ): ObjectNode {
     val objectNode = objectMapper.createObjectNode()
     playbackRates.keys.forEach { key ->
-      objectNode.put(key, playbackRates[key]?.name)
+      objectNode.put(key, playbackRates[key]?.speed)
     }
     return objectNode
   }

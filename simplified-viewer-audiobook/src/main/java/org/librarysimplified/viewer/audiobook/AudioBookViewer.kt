@@ -73,6 +73,9 @@ class AudioBookViewer : ViewerProviderType {
       ServiceLoader.load(ManifestParserExtensionType::class.java).toList()
     val licenseChecks =
       ServiceLoader.load(SingleLicenseCheckProviderType::class.java).toList()
+    val profile = services.requireService(
+      org.nypl.simplified.profiles.controller.api.ProfilesControllerType::class.java
+    ).profileCurrent()
 
     val formatAudio =
       format as BookFormat.BookFormatAudioBook
@@ -84,6 +87,8 @@ class AudioBookViewer : ViewerProviderType {
       formatAudio.drmInformation
 
     PlayerModel.start(activity.application)
+    PlayerModel.setSeekIncrementForwardMs(profile.preferences().audioBookPlaybackSkipIntervalForwardMs)
+    PlayerModel.setSeekIncrementBackwardMs(profile.preferences().audioBookPlaybackSkipIntervalBackwardMs)
     PlayerModel.bookTitle = book.entry.title
     PlayerModel.bookAuthor = book.entry.authors.firstOrNull() ?: ""
 

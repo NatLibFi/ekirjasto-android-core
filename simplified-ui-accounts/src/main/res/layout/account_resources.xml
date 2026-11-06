@@ -60,6 +60,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/buttonFontSize" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonAudiobookSkipBackwards"
+            style="@style/Palace.Button.Outlined.Settings.Arrowed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/accountAudiobooksSkipBackwards" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonAudiobookSkipForwards"
+            style="@style/Palace.Button.Outlined.Settings.Arrowed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/accountAudiobooksSkipForwards" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

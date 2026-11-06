@@ -78,6 +78,15 @@
   <string name="account_licenses">Software Licenses</string>
   <string name="account_leave_feedback">Leave feedback</string>
   <string name="account_instructions">User instructions</string>
+  <string name="accountAudiobooksSkipBackwards">Audiobook skip backwards</string>
+  <string name="accountAudiobooksSkipForwards">Audiobook skip forwards</string>
+  <string name="accountAudiobooksSkipTitle">Choose skip interval</string>
+  <string-array name="accountAudiobooksSkipEntries">
+    <item>15 seconds</item>
+    <item>30 seconds</item>
+    <item>45 seconds</item>
+    <item>1 minute</item>
+  </string-array>
   <string name="account_accessibility_statement">Accessibility Statement</string>
   <string name="account_about_app">About App</string>
   <string name="account_sync_bookmarks_statement">Save your reading position and bookmarks to all your other devices</string>
