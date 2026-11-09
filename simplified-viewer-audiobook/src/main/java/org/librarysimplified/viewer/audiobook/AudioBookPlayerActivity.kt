@@ -92,6 +92,8 @@ class AudioBookPlayerActivity : AppCompatActivity() {
 
   private var playbackRateRestored = false
 
+  private var currentPlaybackRate = 1.0
+
   /**
    * The most recent playback position, cached from player events so it can be persisted as a
    * last-read bookmark when the player is left. The player only emits last-read bookmarks
@@ -474,6 +476,7 @@ class AudioBookPlayerActivity : AppCompatActivity() {
 
       if (savedRate != null) {
         this.log.debug("restoring playback rate {} for book {}", savedRate, bookID)
+        this.currentPlaybackRate = savedRate.speed
         PlayerModel.setPlaybackRate(savedRate)
       }
     } catch (e: Exception) {
@@ -484,6 +487,7 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   private fun onPlaybackRateChanged(
     event: PlayerEvent.PlayerEventPlaybackRateChanged
   ) {
+    this.currentPlaybackRate = event.rate.speed
     val parameters = AudioBookViewerModel.parameters ?: return
     this.profiles.profileUpdate { description ->
       description.copy(
@@ -504,9 +508,8 @@ class AudioBookPlayerActivity : AppCompatActivity() {
         this.switchFragment(EkirjaPlayerFragment())
       PlayerViewCommand.PlayerViewNavigationSleepMenuOpen ->
         this.popupFragment(PlayerSleepTimerFragment())
-      PlayerViewCommand.PlayerViewNavigationPlaybackRateMenuOpen -> {
-        // No longer used.
-      }
+      PlayerViewCommand.PlayerViewNavigationPlaybackRateMenuOpen ->
+        this.popupFragment(PlaybackRateDialogFragment.create(this.currentPlaybackRate))
       PlayerViewCommand.PlayerViewNavigationCloseAll ->
         this.close()
       PlayerViewCommand.PlayerViewCoverImageChanged,
