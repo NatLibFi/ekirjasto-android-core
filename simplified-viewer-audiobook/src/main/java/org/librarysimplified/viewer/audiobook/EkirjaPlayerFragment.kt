@@ -42,7 +42,9 @@ import org.librarysimplified.audiobook.views.PlayerViewCommand
 import org.librarysimplified.services.api.Services
 import org.nypl.simplified.books.covers.BookCoverProviderType
 import org.nypl.simplified.feeds.api.FeedEntry
+import org.nypl.simplified.profiles.controller.api.ProfilesControllerType
 import org.slf4j.LoggerFactory
+import java.util.concurrent.TimeUnit
 
 /**
  * The e-kirjasto audiobook player screen.
@@ -72,6 +74,8 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private lateinit var playPauseButton: ImageView
   private lateinit var skipForwardButton: ImageView
   private lateinit var skipBackwardButton: ImageView
+  private lateinit var skipForwardText: TextView
+  private lateinit var skipBackwardText: TextView
   private lateinit var seekBar: SeekBar
   private lateinit var timeCurrentView: TextView
   private lateinit var timeRemainingView: TextView
@@ -110,6 +114,8 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.playPauseButton = view.findViewById(R.id.player_play_button)
     this.skipForwardButton = view.findViewById(R.id.player_jump_forwards)
     this.skipBackwardButton = view.findViewById(R.id.player_jump_backwards)
+    this.skipForwardText = view.findViewById(R.id.player_jump_forwards_text)
+    this.skipBackwardText = view.findViewById(R.id.player_jump_backwards_text)
     this.seekBar = view.findViewById(R.id.player_progress)
     this.timeCurrentView = view.findViewById(R.id.player_time)
     this.timeRemainingView = view.findViewById(R.id.player_time_maximum)
@@ -145,6 +151,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
     this.skipForwardButton.setOnClickListener { PlayerModel.skipForward() }
     this.skipBackwardButton.setOnClickListener { PlayerModel.skipBack() }
+    this.configureSkipControls()
     this.seekBar.setOnTouchListener { _, event -> this.handleTouchOnSeekbar(event) }
 
     this.toolbar.setNavigationOnClickListener {
@@ -156,6 +163,38 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.titleView.text = PlayerModel.bookTitle
     this.authorView.text = PlayerModel.bookAuthor
     this.loadCoverImage()
+  }
+
+  private fun configureSkipControls() {
+    val profile = Services.serviceDirectory()
+      .requireService(ProfilesControllerType::class.java)
+      .profileCurrent()
+    val preferences = profile.preferences()
+    val backwardSeconds = TimeUnit.SECONDS.convert(
+      preferences.audioBookPlaybackSkipIntervalBackwardMs,
+      TimeUnit.MILLISECONDS
+    )
+    val forwardSeconds = TimeUnit.SECONDS.convert(
+      preferences.audioBookPlaybackSkipIntervalForwardMs,
+      TimeUnit.MILLISECONDS
+    )
+
+    this.skipBackwardButton.contentDescription = this.getString(
+      R.string.audio_book_accessibility_backward_seconds,
+      backwardSeconds
+    )
+    this.skipForwardButton.contentDescription = this.getString(
+      R.string.audio_book_accessibility_forward_seconds,
+      forwardSeconds
+    )
+    this.skipBackwardText.text = this.getString(
+      R.string.audio_book_skip_seconds,
+      backwardSeconds
+    )
+    this.skipForwardText.text = this.getString(
+      R.string.audio_book_skip_seconds,
+      forwardSeconds
+    )
   }
 
   /**
@@ -214,7 +253,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
 
     this.menuSleep = this.bottomToolbar.menu.findItem(R.id.player_menu_sleep)
-    this.menuSleep.title = this.resources.getString(org.librarysimplified.audiobook.views.R.string.audiobook_player_menu_sleep_title)
+    this.menuSleep.title = this.resources.getString(R.string.audiobook_player_menu_sleep_title)
     this.menuSleep.setOnMenuItemClickListener {
       PlayerModel.submitViewCommand(PlayerViewCommand.PlayerViewNavigationSleepMenuOpen)
       true

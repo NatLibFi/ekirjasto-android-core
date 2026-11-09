@@ -22,4 +22,7 @@
   <string name="audio_book_playback_rate_title">Playback speed</string>
   <string name="audio_book_playback_rate_cancel">Cancel</string>
   <string name="audio_book_playback_rate_confirm">Apply</string>
+  <string name="audio_book_accessibility_backward_seconds">Rewind %1$d seconds</string>
+  <string name="audio_book_accessibility_forward_seconds">Skip forward %1$d seconds</string>
+  <string name="audio_book_skip_seconds">%1$d sec.</string>
 </resources>

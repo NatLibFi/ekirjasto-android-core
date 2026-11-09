@@ -236,8 +236,9 @@
                     android:gravity="start"
                     android:importantForAccessibility="no"
                     android:text="15 sec."
-                    android:textColor="@color/PalaceTextInvertedColor"
+                    android:textColor="@color/colorEkirjastoText"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/player_play_pause_text"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -266,8 +267,9 @@
                     android:gravity="start"
                     android:importantForAccessibility="no"
                     android:text="15 sec."
-                    android:textColor="@color/PalaceTextInvertedColor"
+                    android:textColor="@color/colorEkirjastoText"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/player_play_pause_text" />
