@@ -311,8 +311,9 @@
 
             <ImageView
                 android:id="@+id/player_cover"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:minHeight="160dp"
                 android:maxHeight="250dp"
                 android:adjustViewBounds="true"
                 android:layout_margin="16dp"
@@ -321,6 +322,8 @@
                 android:src="@drawable/main_icon"
                 app:layout_constraintBottom_toTopOf="@id/player_waiting_buffering"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_max="250dp"
+                app:layout_constraintHeight_min="160dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/player_spine_element" />
 
