@@ -45,6 +45,7 @@ import org.nypl.simplified.feeds.api.FeedEntry
 import org.nypl.simplified.profiles.controller.api.ProfilesControllerType
 import org.slf4j.LoggerFactory
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 
 /**
  * The e-kirjasto audiobook player screen.
@@ -367,6 +368,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
       MotionEvent.ACTION_UP -> {
         if (this.seekDragging) {
           this.seekDragging = false
+          this.seekBar.progress = this.seekProgressAt(event.x)
           val newOffset =
             PlayerMillisecondsAbsolute(this.positionMin.value + this.seekBar.progress.toLong())
           PlayerModel.movePlayheadToAbsoluteTime(newOffset)
@@ -416,5 +418,22 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
         // The sleep menu's countdown text is managed by the stock sleep dialog; nothing required.
       }
     }
+  }
+
+  /**
+   * Convert a touch position into a seek-bar progress value. This is needed for taps because the
+   * platform SeekBar does not always update its progress from a tap before the custom listener
+   * handles ACTION_UP.
+   */
+
+  private fun seekProgressAt(x: Float): Int {
+    val usableWidth = this.seekBar.width - this.seekBar.paddingLeft - this.seekBar.paddingRight
+    if (usableWidth <= 0 || this.seekBar.max <= 0) {
+      return this.seekBar.progress
+    }
+
+    val position = (x - this.seekBar.paddingLeft)
+      .coerceIn(0.0f, usableWidth.toFloat())
+    return (position / usableWidth * this.seekBar.max).roundToInt()
   }
 }
