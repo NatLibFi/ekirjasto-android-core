@@ -20,6 +20,9 @@
   <string name="audio_book_player_return_title">Your Audiobook Has Finished</string>
   <string name="audio_book_player_toc_title">Table Of Contents</string>
   <string name="audio_book_loading">Opening audiobook…</string>
+  <string name="audio_book_sleep_timer_remaining_minutes">Sleep timer: %1$d min remaining</string>
+  <string name="audio_book_sleep_timer_end_of_chapter">Sleep timer: end of chapter</string>
+  <string name="audio_book_sleep_timer_off">Sleep timer</string>
   <string name="audio_book_playback_rate_title">Playback speed</string>
   <string name="audio_book_playback_rate_cancel">Cancel</string>
   <string name="audio_book_playback_rate_confirm">Apply</string>

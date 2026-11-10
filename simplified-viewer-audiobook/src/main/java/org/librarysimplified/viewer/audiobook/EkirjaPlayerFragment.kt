@@ -31,6 +31,7 @@ import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.P
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackWaitingForAction
 import org.librarysimplified.audiobook.api.PlayerPauseReason
 import org.librarysimplified.audiobook.api.PlayerSleepTimer
+import org.librarysimplified.audiobook.api.PlayerSleepTimerConfiguration
 import org.librarysimplified.audiobook.api.PlayerSleepTimerEvent
 import org.librarysimplified.audiobook.api.PlayerSleepTimerEvent.PlayerSleepTimerFinished
 import org.librarysimplified.audiobook.api.PlayerSleepTimerEvent.PlayerSleepTimerStatusChanged
@@ -77,6 +78,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private lateinit var skipBackwardButton: ImageView
   private lateinit var skipForwardText: TextView
   private lateinit var skipBackwardText: TextView
+  private lateinit var sleepTimerStatusText: TextView
   private lateinit var seekBar: SeekBar
   private lateinit var timeCurrentView: TextView
   private lateinit var timeRemainingView: TextView
@@ -117,6 +119,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.skipBackwardButton = view.findViewById(R.id.player_jump_backwards)
     this.skipForwardText = view.findViewById(R.id.player_jump_forwards_text)
     this.skipBackwardText = view.findViewById(R.id.player_jump_backwards_text)
+    this.sleepTimerStatusText = view.findViewById(R.id.player_sleep_timer_status)
     this.seekBar = view.findViewById(R.id.player_progress)
     this.timeCurrentView = view.findViewById(R.id.player_time)
     this.timeRemainingView = view.findViewById(R.id.player_time_maximum)
@@ -160,6 +163,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
 
     this.configureToolbarMenus()
+    this.updateSleepTimerStatus(PlayerSleepTimer.status.configuration)
 
     this.titleView.text = PlayerModel.bookTitle
     this.authorView.text = PlayerModel.bookAuthor
@@ -412,11 +416,32 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private fun onSleepTimerEvent(event: PlayerSleepTimerEvent) {
     when (event) {
       PlayerSleepTimerFinished -> {
-        // Nothing to do here; the player pauses itself.
+        this.updateSleepTimerStatus(PlayerSleepTimerConfiguration.Off)
       }
       is PlayerSleepTimerStatusChanged -> {
-        // The sleep menu's countdown text is managed by the stock sleep dialog; nothing required.
+        this.updateSleepTimerStatus(event.newStatus.configuration)
       }
+    }
+  }
+
+  private fun updateSleepTimerStatus(configuration: PlayerSleepTimerConfiguration) {
+    val status = when (configuration) {
+      is PlayerSleepTimerConfiguration.WithDuration ->
+        this.getString(
+          R.string.audio_book_sleep_timer_remaining_minutes,
+          configuration.duration.standardMinutes
+        )
+      PlayerSleepTimerConfiguration.EndOfChapter ->
+        this.getString(R.string.audio_book_sleep_timer_end_of_chapter)
+      PlayerSleepTimerConfiguration.Off ->
+        this.getString(R.string.audio_book_sleep_timer_off)
+    }
+
+    this.sleepTimerStatusText.text = status
+    this.sleepTimerStatusText.visibility = if (configuration == PlayerSleepTimerConfiguration.Off) {
+      INVISIBLE
+    } else {
+      VISIBLE
     }
   }
 
