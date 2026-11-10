@@ -6,8 +6,11 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.transifex.txnative.TxNative
 import io.reactivex.disposables.CompositeDisposable
@@ -147,6 +150,22 @@ class AudioBookPlayerActivity : AppCompatActivity() {
       services.requireService(LSHTTPClientType::class.java)
 
     this.setContentView(R.layout.audio_book_player_base)
+
+    this.supportFragmentManager.registerFragmentLifecycleCallbacks(
+      object : FragmentManager.FragmentLifecycleCallbacks() {
+        override fun onFragmentViewCreated(
+          fragmentManager: FragmentManager,
+          fragment: Fragment,
+          view: android.view.View,
+          savedInstanceState: Bundle?
+        ) {
+          if (fragment is PlayerTOCFragment) {
+            this@AudioBookPlayerActivity.configureTOCInsets(view)
+          }
+        }
+      },
+      false
+    )
 
     val parameters = AudioBookViewerModel.parameters
     if (parameters != null) {
@@ -536,6 +555,15 @@ class AudioBookPlayerActivity : AppCompatActivity() {
     this.supportFragmentManager.beginTransaction()
       .replace(R.id.audio_book_player_fragment_holder, fragment)
       .commitAllowingStateLoss()
+  }
+
+  private fun configureTOCInsets(view: android.view.View) {
+    ViewCompat.setOnApplyWindowInsetsListener(view) { target, insets ->
+      val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+      target.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+      WindowInsetsCompat.CONSUMED
+    }
+    ViewCompat.requestApplyInsets(view)
   }
 
   private fun popupFragment(fragment: DialogFragment) {
