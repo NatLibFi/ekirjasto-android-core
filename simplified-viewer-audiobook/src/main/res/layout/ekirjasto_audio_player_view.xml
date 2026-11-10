@@ -345,18 +345,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/player_cover" />
 
-            <ImageView
-                android:id="@+id/player_bookmark"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginBottom="16dp"
-                android:alpha="0.5"
-                android:contentDescription="@null"
-                android:focusable="false"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:srcCompat="@drawable/toolbar_bookmark" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
     <View

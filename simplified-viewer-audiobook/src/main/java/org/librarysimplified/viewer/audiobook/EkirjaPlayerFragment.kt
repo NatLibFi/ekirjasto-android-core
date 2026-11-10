@@ -68,7 +68,6 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private lateinit var bottomToolbar: BottomNavigationView
   private lateinit var backButton: LinearLayout
   private lateinit var coverView: ImageView
-  private lateinit var bookmarkView: ImageView
   private lateinit var titleView: TextView
   private lateinit var authorView: TextView
   private lateinit var chapterView: TextView
@@ -109,7 +108,6 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.bottomToolbar = view.findViewById(R.id.audioBookBottomToolbar)
     this.backButton = view.findViewById(R.id.backButton)
     this.coverView = view.findViewById(R.id.player_cover)
-    this.bookmarkView = view.findViewById(R.id.player_bookmark)
     this.titleView = view.findViewById(R.id.player_title)
     this.authorView = view.findViewById(R.id.player_author)
     this.chapterView = view.findViewById(R.id.player_spine_element)
@@ -142,7 +140,6 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
       WindowInsetsCompat.CONSUMED
     }
 
-    this.bookmarkView.alpha = 0.0f
     this.waitingView.text = ""
     this.seekBar.isEnabled = false
 
