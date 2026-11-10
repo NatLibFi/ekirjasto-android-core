@@ -29,6 +29,8 @@ import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.P
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackStarted
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackStopped
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackWaitingForAction
+import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerWaitReason.NETWORK_SETTINGS_DO_NOT_PERMIT_DOWNLOADS_OR_STREAMING
+import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerWaitReason.NETWORK_UNAVAILABLE
 import org.librarysimplified.audiobook.api.PlayerPauseReason
 import org.librarysimplified.audiobook.api.PlayerSleepTimer
 import org.librarysimplified.audiobook.api.PlayerSleepTimerConfiguration
@@ -316,17 +318,29 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventPlaybackBuffering -> {
-        this.showWaiting(this.getString(R.string.audiobook_player_buffering))
+        if (event.isStreaming) {
+          this.showWaiting(this.getString(R.string.audio_book_player_buffering))
+        } else {
+          this.showCommands()
+        }
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventPlaybackPreparing -> {
-        this.showWaiting(this.getString(R.string.audiobook_player_buffering))
+        if (event.isStreaming) {
+          this.showWaiting(this.getString(R.string.audio_book_player_preparing))
+        } else {
+          this.showCommands()
+        }
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventChapterWaiting -> {
-        this.showWaiting(
-          this.getString(R.string.audiobook_player_waiting, event.readingOrderItem.index + 1)
-        )
+        val message = when (event.reason) {
+          NETWORK_SETTINGS_DO_NOT_PERMIT_DOWNLOADS_OR_STREAMING ->
+            this.getString(R.string.audio_book_player_waiting_network_settings)
+          NETWORK_UNAVAILABLE ->
+            this.getString(R.string.audio_book_player_waiting_network_unavailable)
+        }
+        this.showWaiting(message)
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventPlaybackWaitingForAction -> {
@@ -335,7 +349,9 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventError -> {
-        this.showWaiting(this.getString(R.string.audiobook_player_error, event.errorCode))
+        this.showError(
+          this.getString(R.string.audio_book_player_error, event.errorCode)
+        )
       }
       is PlayerEvent.PlayerEventWithPosition.PlayerEventChapterCompleted,
       is PlayerEvent.PlayerEventWithPosition.PlayerEventCreateBookmark,
@@ -356,6 +372,12 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
 
   private fun showWaiting(message: String) {
     this.downloadingView.visibility = VISIBLE
+    this.commandsView.visibility = INVISIBLE
+    this.waitingView.text = message
+  }
+
+  private fun showError(message: String) {
+    this.downloadingView.visibility = GONE
     this.commandsView.visibility = INVISIBLE
     this.waitingView.text = message
   }
