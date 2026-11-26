@@ -129,6 +129,7 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
   private lateinit var fragmentHostView: View
   private var fragmentNow: Fragment? = null
   private var subscriptions: CompositeDisposable = CompositeDisposable()
+  private var controllerAvailable = false
 
   /**
    * If a cross-device "last read" divergence is detected at reader startup, the prompt details
@@ -234,6 +235,8 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
 
   override fun onStop() {
     super.onStop()
+
+    this.controllerAvailable = false
 
     val fragment = this.fragmentNow
     if (fragment != null) {
@@ -433,13 +436,17 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
 
     return when (event) {
       is SR2BookLoadingFailed ->
-        this.onBookLoadingFailed(event.exception)
+        if (!this.controllerAvailable) {
+          this.onBookLoadingFailed(event.exception)
+        } else {
+          //Do nothing, wait for the controller to become available
+        }
 
       is SR2ControllerBecameAvailable ->
         this.onControllerBecameAvailable(event.controller)
 
       is SR2ControllerBecameUnavailable -> {
-        // Nothing to do
+        this.controllerAvailable = false
       }
     }
   }
@@ -473,6 +480,7 @@ class Reader2Activity : AppCompatActivity(R.layout.reader2) {
     controller: SR2ControllerType
   ) {
     this.uiThread.checkIsUIThread()
+    this.controllerAvailable = true
     this.switchFragment(SR2ReaderFragment())
 
     /*
