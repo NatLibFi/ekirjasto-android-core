@@ -5,7 +5,7 @@
 
     <item
         android:id="@+id/player_menu_playback_rate"
-        android:title="Speed"
+        android:title="@string/audiobook_player_menu_playback_rate_title"
         android:icon="@drawable/toolbar_speed"
         app:iconTint="@color/PalaceTextInvertedColor"
         app:showAsAction="always|withText" />

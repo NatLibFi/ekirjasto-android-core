@@ -13,6 +13,7 @@ import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.MenuItemCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -47,6 +48,7 @@ import org.nypl.simplified.books.covers.BookCoverProviderType
 import org.nypl.simplified.feeds.api.FeedEntry
 import org.nypl.simplified.profiles.controller.api.ProfilesControllerType
 import org.slf4j.LoggerFactory
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
@@ -162,6 +164,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
 
     this.configureToolbarMenus()
+    this.updatePlaybackRateMenu(this.initialPlaybackRate())
     this.updateSleepTimerStatus(PlayerSleepTimer.status.configuration)
 
     this.titleView.text = PlayerModel.bookTitle
@@ -237,6 +240,32 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   override fun onStop() {
     super.onStop()
     this.subscriptions.dispose()
+  }
+
+  private fun initialPlaybackRate(): Double {
+    val preferences = Services.serviceDirectory()
+      .requireService(ProfilesControllerType::class.java)
+      .profileCurrent()
+      .preferences()
+    val bookID = AudioBookViewerModel.parameters?.bookID?.value()
+
+    return bookID?.let(preferences.playbackRates::get)?.speed
+      ?: preferences.audioBookPlaybackDefaultRate.speed
+  }
+
+  private fun updatePlaybackRateMenu(rate: Double) {
+    val formattedRate = String.format(Locale.ROOT, "%.2f", rate).removeSuffix("0")
+    this.menuPlaybackRate.title = this.getString(
+      R.string.audiobook_player_menu_playback_rate_value,
+      formattedRate
+    )
+    MenuItemCompat.setContentDescription(
+      this.menuPlaybackRate,
+      this.getString(
+        R.string.audiobook_player_menu_playback_rate_accessibility,
+        formattedRate
+      )
+    )
   }
 
   private fun configureToolbarMenus() {
@@ -353,11 +382,13 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
           this.getString(R.string.audio_book_player_error, event.errorCode)
         )
       }
+      is PlayerEvent.PlayerEventPlaybackRateChanged -> {
+        this.updatePlaybackRateMenu(event.rate.speed)
+      }
       is PlayerEvent.PlayerEventWithPosition.PlayerEventChapterCompleted,
       is PlayerEvent.PlayerEventWithPosition.PlayerEventCreateBookmark,
       is PlayerEvent.PlayerEventDeleteBookmark,
       is PlayerEvent.PlayerEventManifestUpdated,
-      is PlayerEvent.PlayerEventPlaybackRateChanged,
       is PlayerEvent.PlayerAccessibilityEvent -> {
         // Nothing to do
       }
