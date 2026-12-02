@@ -58,5 +58,8 @@ data class ProfilePreferences(
   val audioBookPlaybackSkipIntervalForwardMs: Long = 30_000L,
 
   /** @return The backward audiobook skip interval in milliseconds. */
-  val audioBookPlaybackSkipIntervalBackwardMs: Long = 30_000L
+  val audioBookPlaybackSkipIntervalBackwardMs: Long = 30_000L,
+
+  /** @return The playback rate used for audiobooks without a remembered rate. */
+  val audioBookPlaybackDefaultRate: PlayerPlaybackRate = PlayerPlaybackRate(1.0)
 )

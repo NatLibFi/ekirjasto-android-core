@@ -20,7 +20,6 @@ import org.librarysimplified.audiobook.api.PlayerBookmark
 import org.librarysimplified.audiobook.api.PlayerBookmarkKind
 import org.librarysimplified.audiobook.api.PlayerBookmarkMetadata
 import org.librarysimplified.audiobook.api.PlayerEvent
-import org.librarysimplified.audiobook.api.PlayerPlaybackRate
 import org.librarysimplified.audiobook.api.PlayerReadingOrderItemType
 import org.librarysimplified.audiobook.manifest.api.PlayerManifestPositionMetadata
 import org.librarysimplified.audiobook.manifest.api.PlayerMillisecondsReadingOrderItem
@@ -94,6 +93,13 @@ class AudioBookPlayerActivity : AppCompatActivity() {
    */
 
   private var playbackRateRestored = false
+
+  /**
+   * The rate applied while opening the player. The corresponding player event must not create a
+   * per-book preference because the user did not choose this value in the player.
+   */
+
+  private var initialPlaybackRate: Double? = null
 
   private var currentPlaybackRate = 1.0
 
@@ -477,10 +483,8 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   }
 
   /**
-   * Apply the playback rate the user last chose for this book.
-   *
-   * The rate is persisted per book by [onPlaybackRateChanged], but audiobook 24.0.0 opens every
-   * book at the default rate, so without this the saved value is written and never read.
+   * Apply the rate last chosen for this book, or the profile default when the book has no
+   * remembered rate.
    */
 
   private fun restorePlaybackRate(
@@ -488,16 +492,14 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   ) {
     try {
       val bookID = parameters.bookID.value()
-      val savedRate: PlayerPlaybackRate? =
-        this.profiles.profileCurrent()
-          .preferences()
-          .playbackRates[bookID]
+      val preferences = this.profiles.profileCurrent().preferences()
+      val rate = preferences.playbackRates[bookID]
+        ?: preferences.audioBookPlaybackDefaultRate
 
-      if (savedRate != null) {
-        this.log.debug("restoring playback rate {} for book {}", savedRate, bookID)
-        this.currentPlaybackRate = savedRate.speed
-        PlayerModel.setPlaybackRate(savedRate)
-      }
+      this.log.debug("applying initial playback rate {} for book {}", rate, bookID)
+      this.initialPlaybackRate = rate.speed
+      this.currentPlaybackRate = rate.speed
+      PlayerModel.setPlaybackRate(rate)
     } catch (e: Exception) {
       this.log.warn("could not restore playback rate: ", e)
     }
@@ -507,6 +509,13 @@ class AudioBookPlayerActivity : AppCompatActivity() {
     event: PlayerEvent.PlayerEventPlaybackRateChanged
   ) {
     this.currentPlaybackRate = event.rate.speed
+
+    val initialRate = this.initialPlaybackRate
+    this.initialPlaybackRate = null
+    if (initialRate == event.rate.speed) {
+      return
+    }
+
     val parameters = AudioBookViewerModel.parameters ?: return
     this.profiles.profileUpdate { description ->
       description.copy(

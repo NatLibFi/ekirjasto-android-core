@@ -5,6 +5,7 @@ import org.joda.time.DateTime
 import org.joda.time.DateTimeUtils
 import org.joda.time.DateTimeZone
 import org.joda.time.Duration
+import org.librarysimplified.audiobook.api.PlayerPlaybackRate
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
@@ -56,7 +57,8 @@ class ProfileDescriptionJSONTest {
           mostRecentAccount = AccountID.generate(),
           playbackRates = hashMapOf(),
           sleepTimers = hashMapOf(),
-          isManualLCPPassphraseEnabled = false
+          isManualLCPPassphraseEnabled = false,
+          audioBookPlaybackDefaultRate = PlayerPlaybackRate(1.5)
         ),
         attributes = ProfileAttributes(
           sortedMapOf(
@@ -69,6 +71,8 @@ class ProfileDescriptionJSONTest {
 
     val node =
       ProfileDescriptionJSON.serializeToJSON(mapper, description_0)
+    assertEquals(1.5, node["preferences"]["audioBookPlaybackDefaultRate"].doubleValue())
+
     val description_1 =
       ProfileDescriptionJSON.deserializeFromJSON(mapper, node, AccountID.generate())
 
@@ -143,6 +147,7 @@ class ProfileDescriptionJSONTest {
     assertEquals("", description.displayName)
     assertEquals(0, description.preferences.playbackRates.size)
     assertEquals(0, description.preferences.sleepTimers.size)
+    assertEquals(1.0, description.preferences.audioBookPlaybackDefaultRate.speed)
     assertEquals(1.0, description.preferences.readerPreferences.brightness())
     assertEquals(100.0, description.preferences.readerPreferences.fontScale())
     assertEquals(ReaderFontSelection.READER_FONT_OPEN_DYSLEXIC, description.preferences.readerPreferences.fontFamily())

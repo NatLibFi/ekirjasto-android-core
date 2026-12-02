@@ -35,6 +35,7 @@ import java.util.UUID
 object ProfileDescriptionJSON {
 
   const val DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS = 15_000
+  const val DEFAULT_AUDIOBOOK_PLAYBACK_RATE = 1.0
 
   private fun standardDateFormatter(): DateTimeFormatter {
     return DateTimeFormatterBuilder()
@@ -219,6 +220,11 @@ object ProfileDescriptionJSON {
     val skipBackwardInterval = JSONParserUtilities.getIntegerDefault(
       objectNode, "audioBookPlaybackSkipIntervalBackwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
     )
+    val defaultPlaybackRate = PlayerPlaybackRate(
+      JSONParserUtilities.getDoubleDefault(
+        objectNode, "audioBookPlaybackDefaultRate", DEFAULT_AUDIOBOOK_PLAYBACK_RATE
+      )
+    )
 
     val mostRecentAccount =
       JSONParserUtilities.getStringOrNull(objectNode, "mostRecentAccount")
@@ -236,7 +242,8 @@ object ProfileDescriptionJSON {
       sleepTimers = sleepTimers,
       isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled,
       audioBookPlaybackSkipIntervalForwardMs = skipForwardInterval.toLong(),
-      audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong()
+      audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong(),
+      audioBookPlaybackDefaultRate = defaultPlaybackRate
     )
   }
 
@@ -278,6 +285,11 @@ object ProfileDescriptionJSON {
     val skipBackwardInterval = JSONParserUtilities.getIntegerDefault(
       objectNode, "audioBookPlaybackSkipIntervalBackwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
     )
+    val defaultPlaybackRate = PlayerPlaybackRate(
+      JSONParserUtilities.getDoubleDefault(
+        objectNode, "audioBookPlaybackDefaultRate", DEFAULT_AUDIOBOOK_PLAYBACK_RATE
+      )
+    )
 
     val mostRecentAccount =
       JSONParserUtilities.getStringOrNull(objectNode, "mostRecentAccount")
@@ -294,7 +306,8 @@ object ProfileDescriptionJSON {
       sleepTimers = sleepTimers,
       isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled,
       audioBookPlaybackSkipIntervalForwardMs = skipForwardInterval.toLong(),
-      audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong()
+      audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong(),
+      audioBookPlaybackDefaultRate = defaultPlaybackRate
     )
   }
 
@@ -360,6 +373,11 @@ object ProfileDescriptionJSON {
     val skipBackwardInterval = JSONParserUtilities.getIntegerDefault(
       preferencesNode, "audioBookPlaybackSkipIntervalBackwardMs", DEFAULT_AUDIOBOOK_SKIP_INTERVAL_MS
     )
+    val defaultPlaybackRate = PlayerPlaybackRate(
+      JSONParserUtilities.getDoubleDefault(
+        preferencesNode, "audioBookPlaybackDefaultRate", DEFAULT_AUDIOBOOK_PLAYBACK_RATE
+      )
+    )
 
     val preferences =
       ProfilePreferences(
@@ -372,7 +390,8 @@ object ProfileDescriptionJSON {
         sleepTimers = sleepTimers,
         isManualLCPPassphraseEnabled = isManualLCPPassphraseEnabled,
         audioBookPlaybackSkipIntervalForwardMs = skipForwardInterval.toLong(),
-        audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong()
+        audioBookPlaybackSkipIntervalBackwardMs = skipBackwardInterval.toLong(),
+        audioBookPlaybackDefaultRate = defaultPlaybackRate
       )
 
     val attributeMap = mutableMapOf<String, String>()
@@ -429,7 +448,7 @@ object ProfileDescriptionJSON {
       val speed = when (entry.value) {
         "HALF_TIME" -> 0.5
         "NORMAL_TIME" -> 1.0
-        "ONE_AND_QUARTER_TIME" -> 1.25
+        "ONE_AND_QUARTER_TIME", "ONE_AND_A_QUARTER_TIME" -> 1.25
         "ONE_AND_HALF_TIME" -> 1.5
         "DOUBLE_TIME" -> 2.0
         "TWO_AND_HALF_TIME" -> 2.5
@@ -532,6 +551,7 @@ object ProfileDescriptionJSON {
     output.put("showDebugSettings", preferences.showDebugSettings)
     output.put("audioBookPlaybackSkipIntervalForwardMs", preferences.audioBookPlaybackSkipIntervalForwardMs)
     output.put("audioBookPlaybackSkipIntervalBackwardMs", preferences.audioBookPlaybackSkipIntervalBackwardMs)
+    output.put("audioBookPlaybackDefaultRate", preferences.audioBookPlaybackDefaultRate.speed)
     output.put("mostRecentAccount", preferences.mostRecentAccount.uuid.toString())
 
     output.set<ObjectNode>(

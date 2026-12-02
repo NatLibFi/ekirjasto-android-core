@@ -10,6 +10,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import fi.kansalliskirjasto.ekirjasto.util.FontSizeUtil
 import fi.kansalliskirjasto.ekirjasto.util.LanguageUtil
 import fi.kansalliskirjasto.ekirjasto.util.LocaleHelper
+import org.librarysimplified.audiobook.api.PlayerPlaybackRate
 import org.librarysimplified.ui.accounts.R
 import org.nypl.simplified.android.ktx.supportActionBar
 import org.nypl.simplified.listeners.api.FragmentListenerType
@@ -36,6 +37,7 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
   private lateinit var buttonFontSize: Button
   private lateinit var buttonAudiobookSkipBackwards: Button
   private lateinit var buttonAudiobookSkipForwards: Button
+  private lateinit var buttonAudiobookStartingSpeed: Button
   private lateinit var switchPreferences: SwitchCompat
 
   private lateinit var toolbar: PalaceToolbar
@@ -47,6 +49,7 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     this.buttonFontSize = view.findViewById(R.id.buttonFontSize)
     this.buttonAudiobookSkipBackwards = view.findViewById(R.id.buttonAudiobookSkipBackwards)
     this.buttonAudiobookSkipForwards = view.findViewById(R.id.buttonAudiobookSkipForwards)
+    this.buttonAudiobookStartingSpeed = view.findViewById(R.id.buttonAudiobookStartingSpeed)
     this.switchPreferences = view.findViewById(R.id.accountAllowPreferencesCheck)
 
     // Inherit the toolbar
@@ -75,6 +78,9 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     this.buttonAudiobookSkipForwards.setOnClickListener {
       audiobookSkipOptions(backwards = false)
     }
+    this.buttonAudiobookStartingSpeed.setOnClickListener {
+      audiobookStartingSpeedOptions()
+    }
 
     //Change the availability of the settings buttons based on the switch
     this.switchPreferences.setOnCheckedChangeListener { _, isChecked ->
@@ -93,9 +99,12 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     val audiobookSkipChanged =
       profilePreferences.audioBookPlaybackSkipIntervalBackwardMs != 15_000L ||
         profilePreferences.audioBookPlaybackSkipIntervalForwardMs != 15_000L
+    val audiobookStartingSpeedChanged =
+      profilePreferences.audioBookPlaybackDefaultRate.speed != 1.0
     if (LocaleHelper.getLanguage(this.requireContext()) != "fi" ||
       FontSizeUtil(this.requireContext()).getFontSize() != 1.0f ||
-      audiobookSkipChanged) {
+      audiobookSkipChanged ||
+      audiobookStartingSpeedChanged) {
       switchPreferences.isChecked = true
     }
     //Have the buttons start in the same state as the switch
@@ -103,6 +112,7 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     this.buttonFontSize.isEnabled = switchPreferences.isChecked
     this.buttonAudiobookSkipBackwards.isEnabled = switchPreferences.isChecked
     this.buttonAudiobookSkipForwards.isEnabled = switchPreferences.isChecked
+    this.buttonAudiobookStartingSpeed.isEnabled = switchPreferences.isChecked
   }
 
   private fun setPreferenceButtonsEnabled(enabled: Boolean) {
@@ -110,6 +120,7 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     this.buttonLanguage.isEnabled = enabled
     this.buttonAudiobookSkipBackwards.isEnabled = enabled
     this.buttonAudiobookSkipForwards.isEnabled = enabled
+    this.buttonAudiobookStartingSpeed.isEnabled = enabled
   }
 
   private fun confirmResetPreferences() {
@@ -129,7 +140,8 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
           .profileUpdate { profile ->
             profile.copy(preferences = profile.preferences.copy(
               audioBookPlaybackSkipIntervalBackwardMs = 15_000L,
-              audioBookPlaybackSkipIntervalForwardMs = 15_000L
+              audioBookPlaybackSkipIntervalForwardMs = 15_000L,
+              audioBookPlaybackDefaultRate = PlayerPlaybackRate(1.0)
             ))
         }
         this.setPreferenceButtonsEnabled(false)
@@ -174,6 +186,36 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
       }
       .show()
   }
+
+  private fun audiobookStartingSpeedOptions() {
+    val profiles = Services.serviceDirectory().requireService(ProfilesControllerType::class.java)
+    val currentRate = profiles.profileCurrent().preferences().audioBookPlaybackDefaultRate.speed
+    val values = arrayOf(0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
+    val entries = arrayOf(
+      getString(R.string.accountAudiobooksPlaybackRate075),
+      getString(R.string.accountAudiobooksPlaybackRate100),
+      getString(R.string.accountAudiobooksPlaybackRate125),
+      getString(R.string.accountAudiobooksPlaybackRate150),
+      getString(R.string.accountAudiobooksPlaybackRate200),
+      getString(R.string.accountAudiobooksPlaybackRate300)
+    )
+    val current = values.indexOf(currentRate)
+
+    MaterialAlertDialogBuilder(requireContext())
+      .setTitle(R.string.accountAudiobooksDefaultPlaybackSpeedTitle)
+      .setSingleChoiceItems(entries, current) { dialog, which ->
+        profiles.profileUpdate { profile ->
+          profile.copy(
+            preferences = profile.preferences.copy(
+              audioBookPlaybackDefaultRate = PlayerPlaybackRate(values[which])
+            )
+          )
+        }
+        dialog.dismiss()
+      }
+      .show()
+  }
+
   //Show a an alert box with all language options
   private fun languageOptions() {
     // Build the dialog, using the translatable language names
