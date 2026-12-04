@@ -161,13 +161,9 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
       preferences.audioBookPlaybackSkipIntervalForwardMs
     }
     val values = arrayOf(10L, 15L, 30L, 45L, 60L)
-    val entries = arrayOf(
-      getString(R.string.accountAudiobooksSkip10Seconds),
-      getString(R.string.accountAudiobooksSkip15Seconds),
-      getString(R.string.accountAudiobooksSkip30Seconds),
-      getString(R.string.accountAudiobooksSkip45Seconds),
-      getString(R.string.accountAudiobooksSkip60Seconds)
-    )
+    val entries = values.map { seconds ->
+      getString(R.string.accountAudiobooksSkipSeconds, seconds)
+    }.toTypedArray()
     val current = values.indexOf(TimeUnit.SECONDS.convert(currentMilliseconds, TimeUnit.MILLISECONDS))
 
     MaterialAlertDialogBuilder(requireContext())
@@ -191,14 +187,9 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     val profiles = Services.serviceDirectory().requireService(ProfilesControllerType::class.java)
     val currentRate = profiles.profileCurrent().preferences().audioBookPlaybackDefaultRate.speed
     val values = arrayOf(0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
-    val entries = arrayOf(
-      getString(R.string.accountAudiobooksPlaybackRate075),
-      getString(R.string.accountAudiobooksPlaybackRate100),
-      getString(R.string.accountAudiobooksPlaybackRate125),
-      getString(R.string.accountAudiobooksPlaybackRate150),
-      getString(R.string.accountAudiobooksPlaybackRate200),
-      getString(R.string.accountAudiobooksPlaybackRate300)
-    )
+    val entries = values.map { speed ->
+      getString(R.string.accountAudiobooksPlaybackRate, speed.toString())
+    }.toTypedArray()
     val current = values.indexOf(currentRate)
 
     MaterialAlertDialogBuilder(requireContext())
