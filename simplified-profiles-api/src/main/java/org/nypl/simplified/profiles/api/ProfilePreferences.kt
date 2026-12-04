@@ -52,5 +52,14 @@ data class ProfilePreferences(
 
   /** @return `true` if the debug settings should be visible. */
 
-  val showDebugSettings: Boolean = false
+  val showDebugSettings: Boolean = false,
+
+  /** @return The forward audiobook skip interval in milliseconds. */
+  val audioBookPlaybackSkipIntervalForwardMs: Long = 15_000L,
+
+  /** @return The backward audiobook skip interval in milliseconds. */
+  val audioBookPlaybackSkipIntervalBackwardMs: Long = 15_000L,
+
+  /** @return The playback rate used for audiobooks without a remembered rate. */
+  val audioBookPlaybackDefaultRate: PlayerPlaybackRate = PlayerPlaybackRate(1.0)
 )

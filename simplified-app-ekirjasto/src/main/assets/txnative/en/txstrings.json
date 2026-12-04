@@ -3,6 +3,90 @@
       "AccountTitle" : {
          "string" : "Settings"
       },
+      "accessibilityBrightnessSlider" : {
+         "string" : "Brightness adjustment slider"
+      },
+      "accessibilityCloseBook" : {
+         "string" : "Close the book."
+      },
+      "accessibilityGoToNextPage" : {
+         "string" : "Go To Next Page."
+      },
+      "accessibilityGoToPreviousPage" : {
+         "string" : "Go To Previous Page."
+      },
+      "accessibilityHideUIButton" : {
+         "string" : "Hide reading UI button."
+      },
+      "accessibilityPressESCToShow" : {
+         "string" : "The reading UI is now hidden. Tap the show reading UI button to show the UI again."
+      },
+      "accessibilityPrintPage" : {
+         "string" : "Print page"
+      },
+      "accessibilitySearch" : {
+         "string" : "Open the search dialog."
+      },
+      "accessibilitySearchClose" : {
+         "string" : "Close the search dialog and return to the book."
+      },
+      "accessibilitySetBlackTextOnSepia" : {
+         "string" : "Set color scheme to black text on a beige background."
+      },
+      "accessibilitySetBlackTextOnWhite" : {
+         "string" : "Set color scheme to black text on a white background."
+      },
+      "accessibilitySetDyslexic" : {
+         "string" : "Set book font to Open Dyslexic."
+      },
+      "accessibilitySetPageButtonsLarge" : {
+         "string" : "Set page buttons to large size."
+      },
+      "accessibilitySetPageButtonsMedium" : {
+         "string" : "Set page buttons to medium size."
+      },
+      "accessibilitySetPageButtonsOff" : {
+         "string" : "Turn off page buttons."
+      },
+      "accessibilitySetPageButtonsSmall" : {
+         "string" : "Set page buttons to small."
+      },
+      "accessibilitySetPublisher" : {
+         "string" : "Show the publisher-specified fonts and layout choices."
+      },
+      "accessibilitySetSans" : {
+         "string" : "Set book font to sans-serif."
+      },
+      "accessibilitySetSerif" : {
+         "string" : "Set book font to serif."
+      },
+      "accessibilitySetSizeLarger" : {
+         "string" : "Increase text size."
+      },
+      "accessibilitySetSizeReset" : {
+         "string" : "Reset the text size."
+      },
+      "accessibilitySetSizeSmaller" : {
+         "string" : "Decrease text size."
+      },
+      "accessibilitySetWhiteTextOnBlack" : {
+         "string" : "Set color scheme to white text on a black background."
+      },
+      "accessibilitySettings" : {
+         "string" : "Open the settings dialog."
+      },
+      "accessibilityShowUIButton" : {
+         "string" : "Show reading UI button."
+      },
+      "accessibilityTOC" : {
+         "string" : "Open the table of contents and bookmarks screen."
+      },
+      "accessibilityTOCClose" : {
+         "string" : "Close the table of contents and bookmarks screen, and return to the book."
+      },
+      "accessibilityWhereAmI" : {
+         "string" : "Where am I?"
+      },
       "accessibility_settings" : {
          "string" : "Open the settings menu"
       },
@@ -17,6 +101,24 @@
       },
       "accountAllowPreferences" : {
          "string" : "Enable preferences"
+      },
+      "accountAudiobooksBackwardSkipInterval" : {
+         "string" : "Audiobook backward skip interval"
+      },
+      "accountAudiobooksDefaultPlaybackSpeed" : {
+         "string" : "Default audiobook playback speed"
+      },
+      "accountAudiobooksDefaultPlaybackSpeedTitle" : {
+         "string" : "Choose default audiobook playback speed"
+      },
+      "accountAudiobooksForwardSkipInterval" : {
+         "string" : "Audiobook forward skip interval"
+      },
+      "accountAudiobooksSkipSeconds" : {
+         "string" : "%1$d seconds"
+      },
+      "accountAudiobooksSkipTitle" : {
+         "string" : "Choose skip interval"
       },
       "accountCOPPADeleteBooks" : {
          "string" : "Delete books?"
@@ -162,6 +264,18 @@
       "accountReportIssue" : {
          "string" : "Report an issue…"
       },
+      "accountResetPreferencesCancel" : {
+         "string" : "Cancel"
+      },
+      "accountResetPreferencesConfirm" : {
+         "string" : "Reset"
+      },
+      "accountResetPreferencesMessage" : {
+         "string" : "Your language will be reset to Finnish, audiobook skip intervals to 15 seconds, audiobook playback speed to 1.0×, and font size to 100%."
+      },
+      "accountResetPreferencesTitle" : {
+         "string" : "Reset preferences?"
+      },
       "accountSAML20LoginLabel" : {
          "string" : "Sign in with SAML 2.0 WEB SSO"
       },
@@ -258,6 +372,15 @@
       "app_version_string" : {
          "string" : "E-kirjasto version %1$s"
       },
+      "audio_book_accessibility_backward_seconds" : {
+         "string" : "Rewind %1$d seconds"
+      },
+      "audio_book_accessibility_forward_seconds" : {
+         "string" : "Skip forward %1$d seconds"
+      },
+      "audio_book_loading" : {
+         "string" : "Opening audiobook…"
+      },
       "audio_book_manifest_download_error" : {
          "string" : "The audiobook could not be downloaded."
       },
@@ -266,6 +389,15 @@
       },
       "audio_book_manifest_parse_error" : {
          "string" : "The audiobook could not be read."
+      },
+      "audio_book_playback_rate_cancel" : {
+         "string" : "Cancel"
+      },
+      "audio_book_playback_rate_confirm" : {
+         "string" : "Apply"
+      },
+      "audio_book_playback_rate_title" : {
+         "string" : "Playback speed"
       },
       "audio_book_player" : {
          "string" : "Audiobook Player"
@@ -282,11 +414,17 @@
       "audio_book_player_bookmark_error_adding" : {
          "string" : "There was an error while adding the bookmark"
       },
+      "audio_book_player_buffering" : {
+         "string" : "Buffering audio…"
+      },
       "audio_book_player_do_keep" : {
          "string" : "Keep"
       },
       "audio_book_player_do_return" : {
          "string" : "Return"
+      },
+      "audio_book_player_error" : {
+         "string" : "Playback error. Error code: %1$d"
       },
       "audio_book_player_error_book_open" : {
          "string" : "Unable to open audio book"
@@ -303,6 +441,9 @@
       "audio_book_player_error_engine_open" : {
          "string" : "Unable to initialize audio engine."
       },
+      "audio_book_player_preparing" : {
+         "string" : "Preparing audio…"
+      },
       "audio_book_player_return_question" : {
          "string" : "Would you like to return it?"
       },
@@ -311,6 +452,24 @@
       },
       "audio_book_player_toc_title" : {
          "string" : "Table Of Contents"
+      },
+      "audio_book_player_waiting_network_settings" : {
+         "string" : "Waiting for network settings to allow the next chapter to download."
+      },
+      "audio_book_player_waiting_network_unavailable" : {
+         "string" : "Waiting for a network connection to download the next chapter."
+      },
+      "audio_book_skip_seconds" : {
+         "string" : "%1$d sec."
+      },
+      "audio_book_sleep_timer_end_of_chapter" : {
+         "string" : "Sleep timer: end of chapter"
+      },
+      "audio_book_sleep_timer_off" : {
+         "string" : "Sleep timer"
+      },
+      "audio_book_sleep_timer_remaining_minutes" : {
+         "string" : "Sleep timer: %1$d min remaining"
       },
       "audiobook_accessibility_backward_15" : {
          "string" : "Rewind 15 seconds"
@@ -498,8 +657,14 @@
       "audiobook_player_menu_add_bookmark_title" : {
          "string" : "Add bookmark"
       },
+      "audiobook_player_menu_playback_rate_accessibility" : {
+         "string" : "Playback speed, %1$s times"
+      },
       "audiobook_player_menu_playback_rate_title" : {
          "string" : "Playback rate"
+      },
+      "audiobook_player_menu_playback_rate_value" : {
+         "string" : "Speed %1$s×"
       },
       "audiobook_player_menu_sleep_title" : {
          "string" : "Sleep timer"
@@ -1440,17 +1605,8 @@
       "magazinesBrowserDescription" : {
          "string" : "Magazine browser"
       },
-      "magazinesCarouselContentDescription" : {
-         "string" : "Horizontally scrolling magazine list"
-      },
-      "magazinesEmpty" : {
-         "string" : "No magazines found"
-      },
       "magazinesHeader" : {
          "string" : "Magazines"
-      },
-      "magazinesLatestIssues" : {
-         "string" : "Latest Magazines"
       },
       "magazinesLoadingDescription" : {
          "string" : "Loading magazines"
@@ -1463,12 +1619,6 @@
       },
       "magazinesSessionExpiredTitle" : {
          "string" : "Session expired!"
-      },
-      "magazinesShowAll" : {
-         "string" : "Show all"
-      },
-      "magazinesShowAllFor" : {
-         "string" : "Show all: %1$s"
       },
       "magazinesSignInRequiredSubtitle" : {
          "string" : "Visit the settings to sign in"
@@ -2195,6 +2345,9 @@
       },
       "tocError" : {
          "string" : "No entries available."
+      },
+      "tocPages" : {
+         "string" : "Pages"
       },
       "tocTitle" : {
          "string" : "Table of contents"

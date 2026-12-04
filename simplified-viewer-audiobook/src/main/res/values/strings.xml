@@ -19,4 +19,19 @@
   <string name="audio_book_player_return_question">Would you like to return it?</string>
   <string name="audio_book_player_return_title">Your Audiobook Has Finished</string>
   <string name="audio_book_player_toc_title">Table Of Contents</string>
+  <string name="audio_book_loading">Opening audiobook…</string>
+  <string name="audio_book_player_buffering">Buffering audio…</string>
+  <string name="audio_book_player_preparing">Preparing audio…</string>
+  <string name="audio_book_player_waiting_network_settings">Waiting for network settings to allow the next chapter to download.</string>
+  <string name="audio_book_player_waiting_network_unavailable">Waiting for a network connection to download the next chapter.</string>
+  <string name="audio_book_player_error">Playback error. Error code: %1$d</string>
+  <string name="audio_book_sleep_timer_remaining_minutes">Sleep timer: %1$d min remaining</string>
+  <string name="audio_book_sleep_timer_end_of_chapter">Sleep timer: end of chapter</string>
+  <string name="audio_book_sleep_timer_off">Sleep timer</string>
+  <string name="audio_book_playback_rate_title">Playback speed</string>
+  <string name="audio_book_playback_rate_cancel">Cancel</string>
+  <string name="audio_book_playback_rate_confirm">Apply</string>
+  <string name="audio_book_accessibility_backward_seconds">Rewind %1$d seconds</string>
+  <string name="audio_book_accessibility_forward_seconds">Skip forward %1$d seconds</string>
+  <string name="audio_book_skip_seconds">%1$d sec.</string>
 </resources>

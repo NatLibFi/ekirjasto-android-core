@@ -3,6 +3,90 @@
       "AccountTitle" : {
          "string" : "Asetukset"
       },
+      "accessibilityBrightnessSlider" : {
+         "string" : ""
+      },
+      "accessibilityCloseBook" : {
+         "string" : ""
+      },
+      "accessibilityGoToNextPage" : {
+         "string" : ""
+      },
+      "accessibilityGoToPreviousPage" : {
+         "string" : ""
+      },
+      "accessibilityHideUIButton" : {
+         "string" : ""
+      },
+      "accessibilityPressESCToShow" : {
+         "string" : ""
+      },
+      "accessibilityPrintPage" : {
+         "string" : ""
+      },
+      "accessibilitySearch" : {
+         "string" : ""
+      },
+      "accessibilitySearchClose" : {
+         "string" : ""
+      },
+      "accessibilitySetBlackTextOnSepia" : {
+         "string" : ""
+      },
+      "accessibilitySetBlackTextOnWhite" : {
+         "string" : ""
+      },
+      "accessibilitySetDyslexic" : {
+         "string" : ""
+      },
+      "accessibilitySetPageButtonsLarge" : {
+         "string" : ""
+      },
+      "accessibilitySetPageButtonsMedium" : {
+         "string" : ""
+      },
+      "accessibilitySetPageButtonsOff" : {
+         "string" : ""
+      },
+      "accessibilitySetPageButtonsSmall" : {
+         "string" : ""
+      },
+      "accessibilitySetPublisher" : {
+         "string" : ""
+      },
+      "accessibilitySetSans" : {
+         "string" : ""
+      },
+      "accessibilitySetSerif" : {
+         "string" : ""
+      },
+      "accessibilitySetSizeLarger" : {
+         "string" : ""
+      },
+      "accessibilitySetSizeReset" : {
+         "string" : ""
+      },
+      "accessibilitySetSizeSmaller" : {
+         "string" : ""
+      },
+      "accessibilitySetWhiteTextOnBlack" : {
+         "string" : ""
+      },
+      "accessibilitySettings" : {
+         "string" : ""
+      },
+      "accessibilityShowUIButton" : {
+         "string" : ""
+      },
+      "accessibilityTOC" : {
+         "string" : ""
+      },
+      "accessibilityTOCClose" : {
+         "string" : ""
+      },
+      "accessibilityWhereAmI" : {
+         "string" : ""
+      },
       "accessibility_settings" : {
          "string" : "Avaa asetusvalikko"
       },
@@ -17,6 +101,24 @@
       },
       "accountAllowPreferences" : {
          "string" : "Ota sovellusasetukset käyttöön"
+      },
+      "accountAudiobooksBackwardSkipInterval" : {
+         "string" : ""
+      },
+      "accountAudiobooksDefaultPlaybackSpeed" : {
+         "string" : ""
+      },
+      "accountAudiobooksDefaultPlaybackSpeedTitle" : {
+         "string" : ""
+      },
+      "accountAudiobooksForwardSkipInterval" : {
+         "string" : ""
+      },
+      "accountAudiobooksSkipSeconds" : {
+         "string" : ""
+      },
+      "accountAudiobooksSkipTitle" : {
+         "string" : ""
       },
       "accountCOPPADeleteBooks" : {
          "string" : "Poistetaanko kirjat?"
@@ -162,6 +264,18 @@
       "accountReportIssue" : {
          "string" : "Ilmoita ongelmasta…"
       },
+      "accountResetPreferencesCancel" : {
+         "string" : ""
+      },
+      "accountResetPreferencesConfirm" : {
+         "string" : ""
+      },
+      "accountResetPreferencesMessage" : {
+         "string" : ""
+      },
+      "accountResetPreferencesTitle" : {
+         "string" : ""
+      },
       "accountSAML20LoginLabel" : {
          "string" : "Kirjaudu sisään käyttämällä SAML 2.0 WEB SSO:ta"
       },
@@ -258,6 +372,15 @@
       "app_version_string" : {
          "string" : "E-kirjaston versio %1$s"
       },
+      "audio_book_accessibility_backward_seconds" : {
+         "string" : ""
+      },
+      "audio_book_accessibility_forward_seconds" : {
+         "string" : ""
+      },
+      "audio_book_loading" : {
+         "string" : ""
+      },
       "audio_book_manifest_download_error" : {
          "string" : "Äänikirjaa ei voitu ladata."
       },
@@ -266,6 +389,15 @@
       },
       "audio_book_manifest_parse_error" : {
          "string" : "Äänikirjaa ei voitu avata."
+      },
+      "audio_book_playback_rate_cancel" : {
+         "string" : ""
+      },
+      "audio_book_playback_rate_confirm" : {
+         "string" : ""
+      },
+      "audio_book_playback_rate_title" : {
+         "string" : ""
       },
       "audio_book_player" : {
          "string" : "Äänikirjasoitin"
@@ -282,11 +414,17 @@
       "audio_book_player_bookmark_error_adding" : {
          "string" : "Kirjanmerkin lisäämisessä tapahtui virhe"
       },
+      "audio_book_player_buffering" : {
+         "string" : ""
+      },
       "audio_book_player_do_keep" : {
          "string" : "Säilytä"
       },
       "audio_book_player_do_return" : {
          "string" : "Palauta"
+      },
+      "audio_book_player_error" : {
+         "string" : ""
       },
       "audio_book_player_error_book_open" : {
          "string" : "Äänikirjaa ei voida avata"
@@ -303,6 +441,9 @@
       "audio_book_player_error_engine_open" : {
          "string" : "Äänimoottoria ei voida alustaa"
       },
+      "audio_book_player_preparing" : {
+         "string" : ""
+      },
       "audio_book_player_return_question" : {
          "string" : "Haluatko palauttaa sen?"
       },
@@ -311,6 +452,24 @@
       },
       "audio_book_player_toc_title" : {
          "string" : "Sisällysluettelo"
+      },
+      "audio_book_player_waiting_network_settings" : {
+         "string" : ""
+      },
+      "audio_book_player_waiting_network_unavailable" : {
+         "string" : ""
+      },
+      "audio_book_skip_seconds" : {
+         "string" : ""
+      },
+      "audio_book_sleep_timer_end_of_chapter" : {
+         "string" : ""
+      },
+      "audio_book_sleep_timer_off" : {
+         "string" : ""
+      },
+      "audio_book_sleep_timer_remaining_minutes" : {
+         "string" : ""
       },
       "audiobook_accessibility_backward_15" : {
          "string" : "Kelaa taaksepäin 15 sekuntia"
@@ -498,8 +657,14 @@
       "audiobook_player_menu_add_bookmark_title" : {
          "string" : "Lisää kirjanmerkki"
       },
+      "audiobook_player_menu_playback_rate_accessibility" : {
+         "string" : ""
+      },
       "audiobook_player_menu_playback_rate_title" : {
          "string" : "Toistonopeus"
+      },
+      "audiobook_player_menu_playback_rate_value" : {
+         "string" : ""
       },
       "audiobook_player_menu_sleep_title" : {
          "string" : "Uniajastin"
@@ -1440,17 +1605,8 @@
       "magazinesBrowserDescription" : {
          "string" : "lehtinäkymä"
       },
-      "magazinesCarouselContentDescription" : {
-         "string" : "Horisontaalinen lehtikaruselli"
-      },
-      "magazinesEmpty" : {
-         "string" : "Lehtiä ei löytynyt"
-      },
       "magazinesHeader" : {
          "string" : "Lehdet"
-      },
-      "magazinesLatestIssues" : {
-         "string" : "Viimeisimmät lehdet"
       },
       "magazinesLoadingDescription" : {
          "string" : "Ladataan lehtiä"
@@ -1463,12 +1619,6 @@
       },
       "magazinesSessionExpiredTitle" : {
          "string" : "Istunto on vanhentunut!"
-      },
-      "magazinesShowAll" : {
-         "string" : "Näytä kaikki"
-      },
-      "magazinesShowAllFor" : {
-         "string" : "Näytä kaikki: %1$s"
       },
       "magazinesSignInRequiredSubtitle" : {
          "string" : "Kirjaudu sisään siirtymällä asetuksiin"
@@ -2195,6 +2345,9 @@
       },
       "tocError" : {
          "string" : "Merkintöjä ei ole saatavilla."
+      },
+      "tocPages" : {
+         "string" : ""
       },
       "tocTitle" : {
          "string" : "Sisällysluettelo"
