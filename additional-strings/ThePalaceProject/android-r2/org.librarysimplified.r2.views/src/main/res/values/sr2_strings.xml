@@ -55,7 +55,7 @@
   <string name="accessibilityGoToNextPage">Go To Next Page.</string>
   <string name="accessibilityGoToPreviousPage">Go To Previous Page.</string>
   <string name="accessibilityHideUIButton">Hide reading UI button.</string>
-  <string name="accessibilityPressESCToShow">The reading UI is now hidden. Tap the chevron button to show the UI again.</string>
+  <string name="accessibilityPressESCToShow">The reading UI is now hidden. Tap the show reading UI button to show the UI again.</string>
   <string name="accessibilityPrintPage">Print page</string>
   <string name="accessibilitySearch">Open the search dialog.</string>
   <string name="accessibilitySearchClose">Close the search dialog and return to the book.</string>
