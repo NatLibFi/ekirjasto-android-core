@@ -19,7 +19,7 @@
          "string" : "Hide reading UI button."
       },
       "accessibilityPressESCToShow" : {
-         "string" : "The reading UI is now hidden. Tap the chevron button to show the UI again."
+         "string" : "The reading UI is now hidden. Tap the show reading UI button to show the UI again."
       },
       "accessibilityPrintPage" : {
          "string" : "Print page"
@@ -114,20 +114,8 @@
       "accountAudiobooksForwardSkipInterval" : {
          "string" : "Audiobook forward skip interval"
       },
-      "accountAudiobooksSkip10Seconds" : {
-         "string" : "10 seconds"
-      },
-      "accountAudiobooksSkip15Seconds" : {
-         "string" : "15 seconds"
-      },
-      "accountAudiobooksSkip30Seconds" : {
-         "string" : "30 seconds"
-      },
-      "accountAudiobooksSkip45Seconds" : {
-         "string" : "45 seconds"
-      },
-      "accountAudiobooksSkip60Seconds" : {
-         "string" : "60 seconds"
+      "accountAudiobooksSkipSeconds" : {
+         "string" : "%1$d seconds"
       },
       "accountAudiobooksSkipTitle" : {
          "string" : "Choose skip interval"
@@ -1617,17 +1605,8 @@
       "magazinesBrowserDescription" : {
          "string" : "Magazine browser"
       },
-      "magazinesCarouselContentDescription" : {
-         "string" : "Horizontally scrolling magazine list"
-      },
-      "magazinesEmpty" : {
-         "string" : "No magazines found"
-      },
       "magazinesHeader" : {
          "string" : "Magazines"
-      },
-      "magazinesLatestIssues" : {
-         "string" : "Latest Magazines"
       },
       "magazinesLoadingDescription" : {
          "string" : "Loading magazines"
@@ -1640,12 +1619,6 @@
       },
       "magazinesSessionExpiredTitle" : {
          "string" : "Session expired!"
-      },
-      "magazinesShowAll" : {
-         "string" : "Show all"
-      },
-      "magazinesShowAllFor" : {
-         "string" : "Show all: %1$s"
       },
       "magazinesSignInRequiredSubtitle" : {
          "string" : "Visit the settings to sign in"
