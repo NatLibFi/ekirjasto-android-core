@@ -84,7 +84,6 @@
   <string name="accountAudiobooksSkipSeconds">%1$d seconds</string>
   <string name="accountAudiobooksDefaultPlaybackSpeed">Default audiobook playback speed</string>
   <string name="accountAudiobooksDefaultPlaybackSpeedTitle">Choose default audiobook playback speed</string>
-  <string name="accountAudiobooksPlaybackRate" translatable="false">%1$s×</string>
   <string name="accountResetPreferencesTitle">Reset preferences?</string>
   <string name="accountResetPreferencesMessage">Your language will be reset to Finnish, audiobook skip intervals to 15 seconds, audiobook playback speed to 1.0×, and font size to 100%.</string>
   <string name="accountResetPreferencesConfirm">Reset</string>

@@ -188,7 +188,7 @@ class PreferencesFragment : Fragment(R.layout.account_resources) {
     val currentRate = profiles.profileCurrent().preferences().audioBookPlaybackDefaultRate.speed
     val values = arrayOf(0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
     val entries = values.map { speed ->
-      getString(R.string.accountAudiobooksPlaybackRate, speed.toString())
+      "${speed}×"
     }.toTypedArray()
     val current = values.indexOf(currentRate)
 

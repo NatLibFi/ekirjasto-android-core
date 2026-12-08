@@ -2,7 +2,7 @@
 
 <resources>
 
-  <string name="audiobook_player_remaining_time">%1$d hr %2$d min remaining</string>
+  <string name="audiobook_player_remaining_time">%1$d h %2$d min remaining</string>
   <string name="audiobook_player_remaining_time_minutes_only">%d min remaining</string>
   <string name="audiobook_player_remaining_time_seconds_only">%d seconds remaining</string>
 
@@ -19,7 +19,7 @@
   <string name="audiobook_player_menu_toc_title_bookmarks">Bookmarks</string>
   <string name="audiobook_player_menu_toc_title_chapters">Chapters</string>
 
-  <string name="audiobook_player_sleep_end_of_chapter">End of file</string>
+  <string name="audiobook_player_sleep_end_of_chapter">End of Chapter</string>
   <string name="audiobook_player_sleep_60">60:00</string>
   <string name="audiobook_player_sleep_45">45:00</string>
   <string name="audiobook_player_initial">00:00:00</string>
@@ -32,7 +32,7 @@
 
   <string name="audiobook_player_buffering">Buffering…</string>
   <string name="audiobook_player_waiting">File %1$d must be downloaded to continue playback.</string>
-  <string name="audiobook_player_error">An error occurred during playback. Error code: %1$d</string>
+  <string name="audiobook_player_error">An error occurred during playback. Error code: %1$s (%2$d)</string>
 
   <string name="audiobook_player_toc_track_n">Track %1$d</string>
   <string name="audiobook_player_toc_menu_refresh_all">Refresh all</string>
@@ -87,7 +87,7 @@
   <string name="audiobook_accessibility_menu_playback_speed_2">200 percent</string>
 
   <string name="audiobook_accessibility_playback_speed_currently">Playback speed is currently set to</string>
-  <string name="audiobook_accessibility_playback_speed_set_to">Set playback speed to</string>
+  <string name="audiobook_accessibility_playback_speed_set_to">Set playback speed to %1$s</string>
   <string name="audiobook_accessibility_playback_speed_has_been_set">Playback speed has been set to</string>
   <string name="audiobook_accessibility_playback_speed_is_selected">This is the currently selected playback rate</string>
 
