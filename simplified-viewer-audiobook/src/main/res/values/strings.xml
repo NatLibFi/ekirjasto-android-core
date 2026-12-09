@@ -26,7 +26,7 @@
   <string name="audio_book_player_waiting_network_unavailable">Waiting for a network connection to download the next chapter.</string>
   <string name="audio_book_player_error">Playback error. Error code: %1$d</string>
   <string name="audio_book_sleep_timer_remaining_minutes">Sleep timer: %1$d min remaining</string>
-  <string name="audio_book_sleep_timer_end_of_chapter">Sleep timer: end of chapter</string>
+  <string name="audio_book_sleep_timer_end_of_chapter">Sleep timer: End of Chapter</string>
   <string name="audio_book_sleep_timer_off">Sleep timer</string>
   <string name="audio_book_playback_rate_title">Playback speed</string>
   <string name="audio_book_playback_rate_cancel">Cancel</string>
