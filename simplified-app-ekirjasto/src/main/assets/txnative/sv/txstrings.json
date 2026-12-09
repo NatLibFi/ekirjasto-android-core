@@ -4,88 +4,88 @@
          "string" : "Inställningar"
       },
       "accessibilityBrightnessSlider" : {
-         "string" : ""
+         "string" : "Reglage för ljusstyrka"
       },
       "accessibilityCloseBook" : {
-         "string" : ""
+         "string" : "Säng boken."
       },
       "accessibilityGoToNextPage" : {
-         "string" : ""
+         "string" : "Gå till nästa sida."
       },
       "accessibilityGoToPreviousPage" : {
-         "string" : ""
+         "string" : "Gå till föregående sida."
       },
       "accessibilityHideUIButton" : {
-         "string" : ""
+         "string" : "Dölj läsgränssnittet."
       },
       "accessibilityPressESCToShow" : {
-         "string" : ""
+         "string" : "Läsgränssnittet är nu dolt. Tryck på knappen visa läsgränssnittet för att visa det igen."
       },
       "accessibilityPrintPage" : {
-         "string" : ""
+         "string" : "Skriv ut sidan"
       },
       "accessibilitySearch" : {
-         "string" : ""
+         "string" : "Öppna sökdialogrutan."
       },
       "accessibilitySearchClose" : {
-         "string" : ""
+         "string" : "Stäng sökdialogrutan och gå tillbaka till boken."
       },
       "accessibilitySetBlackTextOnSepia" : {
-         "string" : ""
+         "string" : "Ställ in färgschemat svart text mot beige bakgrund."
       },
       "accessibilitySetBlackTextOnWhite" : {
-         "string" : ""
+         "string" : "Ställ in färgschemat svart text mot vit bakgrund."
       },
       "accessibilitySetDyslexic" : {
-         "string" : ""
+         "string" : "Använd Open Dyslexic som bokens typsnitt."
       },
       "accessibilitySetPageButtonsLarge" : {
-         "string" : ""
+         "string" : "Ställ in sidknapparna på stor storlek."
       },
       "accessibilitySetPageButtonsMedium" : {
-         "string" : ""
+         "string" : "Ställ in sidknapparna på medelstorlek."
       },
       "accessibilitySetPageButtonsOff" : {
-         "string" : ""
+         "string" : "Stäng av sidknapparna."
       },
       "accessibilitySetPageButtonsSmall" : {
-         "string" : ""
+         "string" : "Ställ in sidknapparna på liten storlek."
       },
       "accessibilitySetPublisher" : {
-         "string" : ""
+         "string" : "Visa utgivarens angivna typsnitt och layoutalternativ."
       },
       "accessibilitySetSans" : {
-         "string" : ""
+         "string" : "Använd sans-serif som bokens typsnitt."
       },
       "accessibilitySetSerif" : {
-         "string" : ""
+         "string" : "Använd serif som bokens typsnitt."
       },
       "accessibilitySetSizeLarger" : {
-         "string" : ""
+         "string" : "Öka textstorleken."
       },
       "accessibilitySetSizeReset" : {
-         "string" : ""
+         "string" : "Återställ textstorleken."
       },
       "accessibilitySetSizeSmaller" : {
-         "string" : ""
+         "string" : "Minska textstorleken."
       },
       "accessibilitySetWhiteTextOnBlack" : {
-         "string" : ""
+         "string" : "Ställ in färgschemat vit text mot svart bakgrund."
       },
       "accessibilitySettings" : {
-         "string" : ""
+         "string" : "Öppna inställningsdialogen."
       },
       "accessibilityShowUIButton" : {
-         "string" : ""
+         "string" : "Dölj läsgränssnittet."
       },
       "accessibilityTOC" : {
-         "string" : ""
+         "string" : "Öppna innehållsförteckningen och vyn för bokmärkena."
       },
       "accessibilityTOCClose" : {
-         "string" : ""
+         "string" : "Stäng innehållsförteckningen och vyn för bokmärkena och gå tillbaka till boken."
       },
       "accessibilityWhereAmI" : {
-         "string" : ""
+         "string" : "Var är jag?"
       },
       "accessibility_settings" : {
          "string" : "Öppna inställningsmenyn"
@@ -103,22 +103,22 @@
          "string" : "Aktivera inställningarna i applikationen"
       },
       "accountAudiobooksBackwardSkipInterval" : {
-         "string" : ""
+         "string" : "Hoppa bakåt i ljudboken"
       },
       "accountAudiobooksDefaultPlaybackSpeed" : {
-         "string" : ""
+         "string" : "Standardhastighet för uppspelning av ljudböcker"
       },
       "accountAudiobooksDefaultPlaybackSpeedTitle" : {
-         "string" : ""
+         "string" : "Välj standardhastighet för uppspelning av ljudböcker"
       },
       "accountAudiobooksForwardSkipInterval" : {
-         "string" : ""
+         "string" : "Hoppa framåt i ljudboken"
       },
       "accountAudiobooksSkipSeconds" : {
          "string" : ""
       },
       "accountAudiobooksSkipTitle" : {
-         "string" : ""
+         "string" : "Välj tidsintervall för överhoppning"
       },
       "accountCOPPADeleteBooks" : {
          "string" : "Radera böcker?"
@@ -265,16 +265,16 @@
          "string" : "Rapportera ett problem..."
       },
       "accountResetPreferencesCancel" : {
-         "string" : ""
+         "string" : "Avbryt"
       },
       "accountResetPreferencesConfirm" : {
-         "string" : ""
+         "string" : "Återställ"
       },
       "accountResetPreferencesMessage" : {
-         "string" : ""
+         "string" : "Ditt språk återställs till finska, ljudböckernas överhoppningsintervall till 15 sekunder, uppspelningshastigheten för ljudböcker till 1.0×, och textstorleken till 100 %."
       },
       "accountResetPreferencesTitle" : {
-         "string" : ""
+         "string" : "Återställ inställningarna?"
       },
       "accountSAML20LoginLabel" : {
          "string" : "Logga in med SAML 2.0 WEB SSO"
@@ -373,13 +373,13 @@
          "string" : "E-biblioteket version %1$s"
       },
       "audio_book_accessibility_backward_seconds" : {
-         "string" : ""
+         "string" : "Spola tillbaka %1$d sekunder"
       },
       "audio_book_accessibility_forward_seconds" : {
          "string" : ""
       },
       "audio_book_loading" : {
-         "string" : ""
+         "string" : "Öppnar ljudboken…"
       },
       "audio_book_manifest_download_error" : {
          "string" : "Ljudboken kunde inte laddas."
@@ -391,13 +391,13 @@
          "string" : "Ljudboken kunde inte öppnas."
       },
       "audio_book_playback_rate_cancel" : {
-         "string" : ""
+         "string" : "Avbryt"
       },
       "audio_book_playback_rate_confirm" : {
-         "string" : ""
+         "string" : "Tillämpa"
       },
       "audio_book_playback_rate_title" : {
-         "string" : ""
+         "string" : "Uppspelningshastighet"
       },
       "audio_book_player" : {
          "string" : "Ljudboksspelare"
@@ -415,7 +415,7 @@
          "string" : "Det inträffade ett fel när bokmärket lades till"
       },
       "audio_book_player_buffering" : {
-         "string" : ""
+         "string" : "Laddar ljudet..."
       },
       "audio_book_player_do_keep" : {
          "string" : "Behåll"
@@ -424,7 +424,7 @@
          "string" : "Returnera"
       },
       "audio_book_player_error" : {
-         "string" : ""
+         "string" : "Uppspelningsfel. Felkod: %1$d"
       },
       "audio_book_player_error_book_open" : {
          "string" : "Det går inte att öppna ljudboken"
@@ -442,7 +442,7 @@
          "string" : "Det går inte att initiera ljudmotorn"
       },
       "audio_book_player_preparing" : {
-         "string" : ""
+         "string" : "Förbereder ljudet…"
       },
       "audio_book_player_return_question" : {
          "string" : "Vill du returnera den?"
@@ -454,22 +454,22 @@
          "string" : "Innehållsförteckning"
       },
       "audio_book_player_waiting_network_settings" : {
-         "string" : ""
+         "string" : "Väntar på nätverksinställningarna för att kunna ladda ner nästa kapitel."
       },
       "audio_book_player_waiting_network_unavailable" : {
-         "string" : ""
+         "string" : "Väntar på nätverksanslutning för att ladda ner nästa kapitel."
       },
       "audio_book_skip_seconds" : {
          "string" : ""
       },
       "audio_book_sleep_timer_end_of_chapter" : {
-         "string" : ""
+         "string" : "Avstängningstimer: vid kapitlets slut"
       },
       "audio_book_sleep_timer_off" : {
-         "string" : ""
+         "string" : "Avstängningstimer"
       },
       "audio_book_sleep_timer_remaining_minutes" : {
-         "string" : ""
+         "string" : "Avstängningstimer: %1$d min kvar"
       },
       "audiobook_accessibility_backward_15" : {
          "string" : "Spola tillbaka 15 sekunder"
@@ -658,13 +658,13 @@
          "string" : "Lägg till bokmärke"
       },
       "audiobook_player_menu_playback_rate_accessibility" : {
-         "string" : ""
+         "string" : "Uppspelningshastighet, %1$s gånger"
       },
       "audiobook_player_menu_playback_rate_title" : {
          "string" : "Uppspelningshastighet"
       },
       "audiobook_player_menu_playback_rate_value" : {
-         "string" : ""
+         "string" : "Hastighet %1$s×"
       },
       "audiobook_player_menu_sleep_title" : {
          "string" : "Vilotimer"
@@ -2347,7 +2347,7 @@
          "string" : "Inga tillgängliga poster"
       },
       "tocPages" : {
-         "string" : ""
+         "string" : "Sidor"
       },
       "tocTitle" : {
          "string" : "Innehållsförteckning"
