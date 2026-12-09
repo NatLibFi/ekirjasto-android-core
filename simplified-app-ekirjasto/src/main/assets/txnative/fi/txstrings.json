@@ -463,7 +463,7 @@
          "string" : "%1$d sek."
       },
       "audio_book_sleep_timer_end_of_chapter" : {
-         "string" : "Uniajastin: luvun loppuun"
+         "string" : "Uniajastin: Luvun loppuun"
       },
       "audio_book_sleep_timer_off" : {
          "string" : "Uniajastin"
@@ -559,7 +559,7 @@
          "string" : "Tämä on tällä hetkellä valittuna oleva toistonopeus"
       },
       "audiobook_accessibility_playback_speed_set_to" : {
-         "string" : "Aseta toistonopeudeksi"
+         "string" : "Aseta toistonopeudeksi %1$s"
       },
       "audiobook_accessibility_player_buffering" : {
          "string" : "Soitin puskuroi"
@@ -649,7 +649,7 @@
          "string" : "Puskuroidaan…"
       },
       "audiobook_player_error" : {
-         "string" : "Toiston aikana tapahtui virhe. Virhekoodi: %1$d"
+         "string" : "Toiston aikana tapahtui virhe. Virhekoodi: %1$s (%2$d)"
       },
       "audiobook_player_initial" : {
          "string" : "00:00:00"

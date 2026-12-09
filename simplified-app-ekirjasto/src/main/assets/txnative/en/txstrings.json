@@ -463,7 +463,7 @@
          "string" : "%1$d sec."
       },
       "audio_book_sleep_timer_end_of_chapter" : {
-         "string" : "Sleep timer: end of chapter"
+         "string" : "Sleep timer: End of Chapter"
       },
       "audio_book_sleep_timer_off" : {
          "string" : "Sleep timer"
@@ -559,7 +559,7 @@
          "string" : "This is the currently selected playback rate"
       },
       "audiobook_accessibility_playback_speed_set_to" : {
-         "string" : "Set playback speed to"
+         "string" : "Set playback speed to %1$s"
       },
       "audiobook_accessibility_player_buffering" : {
          "string" : "Player is buffering"
@@ -649,7 +649,7 @@
          "string" : "Buffering…"
       },
       "audiobook_player_error" : {
-         "string" : "An error occurred during playback. Error code: %1$d"
+         "string" : "An error occurred during playback. Error code: %1$s (%2$d)"
       },
       "audiobook_player_initial" : {
          "string" : "00:00:00"
@@ -682,7 +682,7 @@
          "string" : "Cancel"
       },
       "audiobook_player_remaining_time" : {
-         "string" : "%1$d hr %2$d min remaining"
+         "string" : "%1$d h %2$d min remaining"
       },
       "audiobook_player_remaining_time_minutes_only" : {
          "string" : "%d min remaining"
@@ -703,7 +703,7 @@
          "string" : "60:00"
       },
       "audiobook_player_sleep_end_of_chapter" : {
-         "string" : "End of file"
+         "string" : "End of Chapter"
       },
       "audiobook_player_sleep_now" : {
          "string" : "Now"

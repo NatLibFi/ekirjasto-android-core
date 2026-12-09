@@ -115,7 +115,7 @@
          "string" : "Hoppa framåt i ljudboken"
       },
       "accountAudiobooksSkipSeconds" : {
-         "string" : ""
+         "string" : "%1$d sekunder"
       },
       "accountAudiobooksSkipTitle" : {
          "string" : "Välj tidsintervall för överhoppning"
@@ -376,7 +376,7 @@
          "string" : "Spola tillbaka %1$d sekunder"
       },
       "audio_book_accessibility_forward_seconds" : {
-         "string" : ""
+         "string" : "Hoppa framåt %1$d sekunder"
       },
       "audio_book_loading" : {
          "string" : "Öppnar ljudboken…"
@@ -460,10 +460,10 @@
          "string" : "Väntar på nätverksanslutning för att ladda ner nästa kapitel."
       },
       "audio_book_skip_seconds" : {
-         "string" : ""
+         "string" : "%1$d sek."
       },
       "audio_book_sleep_timer_end_of_chapter" : {
-         "string" : "Avstängningstimer: vid kapitlets slut"
+         "string" : "Avstängningstimer: Vid kapitlets slut"
       },
       "audio_book_sleep_timer_off" : {
          "string" : "Avstängningstimer"
@@ -559,7 +559,7 @@
          "string" : "Den valda uppspelningshastigheten är nu"
       },
       "audiobook_accessibility_playback_speed_set_to" : {
-         "string" : "Ställ in uppspelningshastigheten på"
+         "string" : "Ställ in uppspelningshastigheten på %1$s"
       },
       "audiobook_accessibility_player_buffering" : {
          "string" : "Spelaren buffrar"
@@ -649,7 +649,7 @@
          "string" : "Buffrar..."
       },
       "audiobook_player_error" : {
-         "string" : "Ett fel inträffade vid uppspelning. Felkod: %1$d"
+         "string" : "Ett fel inträffade vid uppspelning. Felkod: %1$s (%2$d)"
       },
       "audiobook_player_initial" : {
          "string" : "00:00:00"
@@ -703,7 +703,7 @@
          "string" : "60:00"
       },
       "audiobook_player_sleep_end_of_chapter" : {
-         "string" : "Slutet av filen"
+         "string" : "Slutet av kapitlet"
       },
       "audiobook_player_sleep_now" : {
          "string" : "Nu"
