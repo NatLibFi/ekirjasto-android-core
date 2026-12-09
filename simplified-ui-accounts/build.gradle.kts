@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.google.failureaccess)
     implementation(libs.google.guava)
     implementation(libs.google.material)
+    implementation(libs.palace.audiobook.api)
     implementation(libs.palace.http.api)
     implementation(libs.play.services.base)
     implementation(libs.play.services.basement)

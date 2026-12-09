@@ -3,6 +3,90 @@
       "AccountTitle" : {
          "string" : "Asetukset"
       },
+      "accessibilityBrightnessSlider" : {
+         "string" : "Kirkkaudensäätösäädin"
+      },
+      "accessibilityCloseBook" : {
+         "string" : "Sulje kirja."
+      },
+      "accessibilityGoToNextPage" : {
+         "string" : "Siirry seuraavalle sivulle."
+      },
+      "accessibilityGoToPreviousPage" : {
+         "string" : "Siirry edelliselle sivulle."
+      },
+      "accessibilityHideUIButton" : {
+         "string" : "Piilota lukutilan painike."
+      },
+      "accessibilityPressESCToShow" : {
+         "string" : "Lukutilan painike on piilotettu. Napauta näytä lukutilan painike näyttääksesi lukutilan uudelleen. "
+      },
+      "accessibilityPrintPage" : {
+         "string" : "Tulosta sivu"
+      },
+      "accessibilitySearch" : {
+         "string" : "Avaa hakukenttä."
+      },
+      "accessibilitySearchClose" : {
+         "string" : "Sulje hakukenttä ja palaa takaisin kirjaan."
+      },
+      "accessibilitySetBlackTextOnSepia" : {
+         "string" : "Määritä väriteemaksi musta teksti beigellä taustalla."
+      },
+      "accessibilitySetBlackTextOnWhite" : {
+         "string" : "Määritä väriteemaksi musta teksti valkoisella taustalla."
+      },
+      "accessibilitySetDyslexic" : {
+         "string" : "Määritä kirjan fontiksi Open Dyslexic."
+      },
+      "accessibilitySetPageButtonsLarge" : {
+         "string" : "Määritä sivun painikkeet isokokoisiksi."
+      },
+      "accessibilitySetPageButtonsMedium" : {
+         "string" : "Määritä sivun painikkeet keskikokoisiksi."
+      },
+      "accessibilitySetPageButtonsOff" : {
+         "string" : "Laita sivun painikkeet pois päältä."
+      },
+      "accessibilitySetPageButtonsSmall" : {
+         "string" : "Määritä sivun painikkeet pienikokoisiksi."
+      },
+      "accessibilitySetPublisher" : {
+         "string" : "Näytä kustantajan määrittämät fontit ja asetteluvaihtoehdot."
+      },
+      "accessibilitySetSans" : {
+         "string" : "Määritä kirjan fontiksi sans-serif."
+      },
+      "accessibilitySetSerif" : {
+         "string" : "Määritä kirjan fontiksi serif."
+      },
+      "accessibilitySetSizeLarger" : {
+         "string" : "Suurenna tekstiä."
+      },
+      "accessibilitySetSizeReset" : {
+         "string" : "Palauta tekstikoko."
+      },
+      "accessibilitySetSizeSmaller" : {
+         "string" : "Pienennä tekstiä."
+      },
+      "accessibilitySetWhiteTextOnBlack" : {
+         "string" : "Määritä väriteemaksi valkoinen teksti mustalla taustalla."
+      },
+      "accessibilitySettings" : {
+         "string" : "Avaa asetukset-valikko."
+      },
+      "accessibilityShowUIButton" : {
+         "string" : "Näytä lukutilan painike."
+      },
+      "accessibilityTOC" : {
+         "string" : "Avaa sisällysluettelo ja kirjanmerkkinäkymä."
+      },
+      "accessibilityTOCClose" : {
+         "string" : "Sulje sisällysluettelo ja kirjanmerkkinäkymä ja palaa kirjaan."
+      },
+      "accessibilityWhereAmI" : {
+         "string" : "Missä kohdassa olen?"
+      },
       "accessibility_settings" : {
          "string" : "Avaa asetusvalikko"
       },
@@ -17,6 +101,24 @@
       },
       "accountAllowPreferences" : {
          "string" : "Ota sovellusasetukset käyttöön"
+      },
+      "accountAudiobooksBackwardSkipInterval" : {
+         "string" : "Äänikirjan taaksepäin siirtymisen kesto"
+      },
+      "accountAudiobooksDefaultPlaybackSpeed" : {
+         "string" : "Äänikirjan toiston oletusnopeus"
+      },
+      "accountAudiobooksDefaultPlaybackSpeedTitle" : {
+         "string" : "Valitse äänikirjan oletustoistonopeus"
+      },
+      "accountAudiobooksForwardSkipInterval" : {
+         "string" : "Äänikirjan eteenpäin siirtymisen kesto"
+      },
+      "accountAudiobooksSkipSeconds" : {
+         "string" : "%1$d sekuntia"
+      },
+      "accountAudiobooksSkipTitle" : {
+         "string" : "Valitse siirtymisen kesto"
       },
       "accountCOPPADeleteBooks" : {
          "string" : "Poistetaanko kirjat?"
@@ -162,6 +264,18 @@
       "accountReportIssue" : {
          "string" : "Ilmoita ongelmasta…"
       },
+      "accountResetPreferencesCancel" : {
+         "string" : "Peruuta"
+      },
+      "accountResetPreferencesConfirm" : {
+         "string" : "Palauta"
+      },
+      "accountResetPreferencesMessage" : {
+         "string" : "Kieli palautetaan suomeksi, ääikirjan siirtymisen kestoksi 15 sekuntia, äänikirjan toistonopeudeksi 1.0x, ja fonttikooksi 100 %."
+      },
+      "accountResetPreferencesTitle" : {
+         "string" : "Palauta oletusasetukset?"
+      },
       "accountSAML20LoginLabel" : {
          "string" : "Kirjaudu sisään käyttämällä SAML 2.0 WEB SSO:ta"
       },
@@ -258,6 +372,15 @@
       "app_version_string" : {
          "string" : "E-kirjaston versio %1$s"
       },
+      "audio_book_accessibility_backward_seconds" : {
+         "string" : "Palaa takaisin %1$d sekuntia"
+      },
+      "audio_book_accessibility_forward_seconds" : {
+         "string" : "Siirry eteenpäin %1$d sekuntia"
+      },
+      "audio_book_loading" : {
+         "string" : "Avataan äänikirjaa..."
+      },
       "audio_book_manifest_download_error" : {
          "string" : "Äänikirjaa ei voitu ladata."
       },
@@ -266,6 +389,15 @@
       },
       "audio_book_manifest_parse_error" : {
          "string" : "Äänikirjaa ei voitu avata."
+      },
+      "audio_book_playback_rate_cancel" : {
+         "string" : "Peruuta"
+      },
+      "audio_book_playback_rate_confirm" : {
+         "string" : "Ota käyttöön"
+      },
+      "audio_book_playback_rate_title" : {
+         "string" : "Toistonopeus"
       },
       "audio_book_player" : {
          "string" : "Äänikirjasoitin"
@@ -282,11 +414,17 @@
       "audio_book_player_bookmark_error_adding" : {
          "string" : "Kirjanmerkin lisäämisessä tapahtui virhe"
       },
+      "audio_book_player_buffering" : {
+         "string" : "Puskuroidaan äänikirjaa..."
+      },
       "audio_book_player_do_keep" : {
          "string" : "Säilytä"
       },
       "audio_book_player_do_return" : {
          "string" : "Palauta"
+      },
+      "audio_book_player_error" : {
+         "string" : "Toistovirhe. Virhekoodi: %1$d"
       },
       "audio_book_player_error_book_open" : {
          "string" : "Äänikirjaa ei voida avata"
@@ -303,6 +441,9 @@
       "audio_book_player_error_engine_open" : {
          "string" : "Äänimoottoria ei voida alustaa"
       },
+      "audio_book_player_preparing" : {
+         "string" : "Valmistellaan äänikirjaa..."
+      },
       "audio_book_player_return_question" : {
          "string" : "Haluatko palauttaa sen?"
       },
@@ -311,6 +452,24 @@
       },
       "audio_book_player_toc_title" : {
          "string" : "Sisällysluettelo"
+      },
+      "audio_book_player_waiting_network_settings" : {
+         "string" : "Odotetaan verkkoasetuksia seuraavan luvun lataamista varten."
+      },
+      "audio_book_player_waiting_network_unavailable" : {
+         "string" : "Odotetaan verkkoyhteyttä seuraavan luvun lataamista varten."
+      },
+      "audio_book_skip_seconds" : {
+         "string" : "%1$d sek."
+      },
+      "audio_book_sleep_timer_end_of_chapter" : {
+         "string" : "Uniajastin: Luvun loppuun"
+      },
+      "audio_book_sleep_timer_off" : {
+         "string" : "Uniajastin"
+      },
+      "audio_book_sleep_timer_remaining_minutes" : {
+         "string" : "Uniajastin: %1$d minuuttia"
       },
       "audiobook_accessibility_backward_15" : {
          "string" : "Kelaa taaksepäin 15 sekuntia"
@@ -355,7 +514,7 @@
          "string" : "Aseta uniajastin"
       },
       "audiobook_accessibility_menu_sleep_timer_item_at_end_of_chapter" : {
-         "string" : "Unitila tiedoston lopussa"
+         "string" : "Unitila luvun lopussa"
       },
       "audiobook_accessibility_menu_sleep_timer_item_in_15_minutes" : {
          "string" : "Unitila 15 minuutin kuluttua"
@@ -400,7 +559,7 @@
          "string" : "Tämä on tällä hetkellä valittuna oleva toistonopeus"
       },
       "audiobook_accessibility_playback_speed_set_to" : {
-         "string" : "Aseta toistonopeudeksi"
+         "string" : "Aseta toistonopeudeksi %1$s"
       },
       "audiobook_accessibility_player_buffering" : {
          "string" : "Soitin puskuroi"
@@ -421,7 +580,7 @@
          "string" : "Uniajastimen asetukseksi on tällä hetkellä valittu"
       },
       "audiobook_accessibility_sleep_timer_description_end_of_chapter" : {
-         "string" : "Unitila tiedoston lopussa"
+         "string" : "Unitila luvun lopussa"
       },
       "audiobook_accessibility_sleep_timer_description_off" : {
          "string" : "Pois"
@@ -490,7 +649,7 @@
          "string" : "Puskuroidaan…"
       },
       "audiobook_player_error" : {
-         "string" : "Toiston aikana tapahtui virhe. Virhekoodi: %1$d"
+         "string" : "Toiston aikana tapahtui virhe. Virhekoodi: %1$s (%2$d)"
       },
       "audiobook_player_initial" : {
          "string" : "00:00:00"
@@ -498,8 +657,14 @@
       "audiobook_player_menu_add_bookmark_title" : {
          "string" : "Lisää kirjanmerkki"
       },
+      "audiobook_player_menu_playback_rate_accessibility" : {
+         "string" : "Toistonopeus, %1$s kertaa"
+      },
       "audiobook_player_menu_playback_rate_title" : {
          "string" : "Toistonopeus"
+      },
+      "audiobook_player_menu_playback_rate_value" : {
+         "string" : "Nopeus %1$s×"
       },
       "audiobook_player_menu_sleep_title" : {
          "string" : "Uniajastin"
@@ -538,7 +703,7 @@
          "string" : "60:00"
       },
       "audiobook_player_sleep_end_of_chapter" : {
-         "string" : "Tiedoston loppu"
+         "string" : "Luvun loppu"
       },
       "audiobook_player_sleep_now" : {
          "string" : "Nyt"
@@ -1440,17 +1605,8 @@
       "magazinesBrowserDescription" : {
          "string" : "lehtinäkymä"
       },
-      "magazinesCarouselContentDescription" : {
-         "string" : "Horisontaalinen lehtikaruselli"
-      },
-      "magazinesEmpty" : {
-         "string" : "Lehtiä ei löytynyt"
-      },
       "magazinesHeader" : {
          "string" : "Lehdet"
-      },
-      "magazinesLatestIssues" : {
-         "string" : "Viimeisimmät lehdet"
       },
       "magazinesLoadingDescription" : {
          "string" : "Ladataan lehtiä"
@@ -1463,12 +1619,6 @@
       },
       "magazinesSessionExpiredTitle" : {
          "string" : "Istunto on vanhentunut!"
-      },
-      "magazinesShowAll" : {
-         "string" : "Näytä kaikki"
-      },
-      "magazinesShowAllFor" : {
-         "string" : "Näytä kaikki: %1$s"
       },
       "magazinesSignInRequiredSubtitle" : {
          "string" : "Kirjaudu sisään siirtymällä asetuksiin"
@@ -2195,6 +2345,9 @@
       },
       "tocError" : {
          "string" : "Merkintöjä ei ole saatavilla."
+      },
+      "tocPages" : {
+         "string" : "Sivut"
       },
       "tocTitle" : {
          "string" : "Sisällysluettelo"

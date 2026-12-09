@@ -236,8 +236,9 @@
                     android:gravity="start"
                     android:importantForAccessibility="no"
                     android:text="15 sec."
-                    android:textColor="@color/PalaceTextInvertedColor"
+                    android:textColor="@color/colorEkirjastoText"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/player_play_pause_text"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -266,11 +267,13 @@
                     android:gravity="start"
                     android:importantForAccessibility="no"
                     android:text="15 sec."
-                    android:textColor="@color/PalaceTextInvertedColor"
+                    android:textColor="@color/colorEkirjastoText"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/player_play_pause_text" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.Barrier
@@ -297,7 +300,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="8dp"
                 android:accessibilityLiveRegion="polite"
                 android:gravity="center"
                 android:text="@string/audiobook_player_waiting"
@@ -309,31 +312,41 @@
 
             <ImageView
                 android:id="@+id/player_cover"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxHeight="250dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:minHeight="160dp"
+                android:maxHeight="280dp"
                 android:adjustViewBounds="true"
-                android:layout_margin="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="8dp"
                 android:contentDescription="@string/audiobook_accessibility_book_cover"
                 android:scaleType="fitCenter"
                 android:src="@drawable/main_icon"
-                app:layout_constraintBottom_toTopOf="@id/player_waiting_buffering"
+                app:layout_constraintBottom_toTopOf="@id/player_sleep_timer_status"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_max="280dp"
+                app:layout_constraintHeight_min="160dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/player_spine_element" />
 
-            <ImageView
-                android:id="@+id/player_bookmark"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+            <TextView
+                android:id="@+id/player_sleep_timer_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginBottom="16dp"
-                android:alpha="0.5"
-                android:contentDescription="@null"
-                android:focusable="false"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center"
+                android:textColor="@color/colorEkirjastoText"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/player_waiting_buffering"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:srcCompat="@drawable/toolbar_bookmark" />
+                app:layout_constraintTop_toBottomOf="@id/player_cover" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
     <View

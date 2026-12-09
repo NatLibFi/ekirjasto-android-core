@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="24dp"
+    android:paddingBottom="12dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/audio_book_playback_rate_title"
+        android:textStyle="bold"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/playback_rate_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textStyle="bold"
+        android:textSize="18sp" />
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/playback_rate_slider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        app:labelBehavior="gone" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView android:id="@+id/playback_rate_075" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/playback_rate_circle" android:clickable="true" android:focusable="true" android:gravity="center" android:text="0.75×" android:textColor="@color/colorEkirjastoBlack" android:textStyle="bold" />
+        <TextView android:id="@+id/playback_rate_100" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/playback_rate_circle" android:clickable="true" android:focusable="true" android:gravity="center" android:text="1.0×" android:textColor="@color/colorEkirjastoBlack" android:textStyle="bold" />
+        <TextView android:id="@+id/playback_rate_125" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/playback_rate_circle" android:clickable="true" android:focusable="true" android:gravity="center" android:text="1.25×" android:textColor="@color/colorEkirjastoBlack" android:textStyle="bold" />
+        <TextView android:id="@+id/playback_rate_150" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/playback_rate_circle" android:clickable="true" android:focusable="true" android:gravity="center" android:text="1.5×" android:textColor="@color/colorEkirjastoBlack" android:textStyle="bold" />
+        <TextView android:id="@+id/playback_rate_200" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/playback_rate_circle" android:clickable="true" android:focusable="true" android:gravity="center" android:text="2.0×" android:textColor="@color/colorEkirjastoBlack" android:textStyle="bold" />
+        <TextView android:id="@+id/playback_rate_300" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/playback_rate_circle" android:clickable="true" android:focusable="true" android:gravity="center" android:text="3.0×" android:textColor="@color/colorEkirjastoBlack" android:textStyle="bold" />
+        <androidx.constraintlayout.helper.widget.Flow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:constraint_referenced_ids="playback_rate_075,playback_rate_100,playback_rate_125,playback_rate_150,playback_rate_200,playback_rate_300"
+            app:flow_horizontalAlign="center"
+            app:flow_horizontalGap="8dp"
+            app:flow_verticalGap="8dp"
+            app:flow_wrapMode="chain" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+        <Button
+            style="@style/Palace.Button.Outlined.Medium"
+            android:id="@+id/playback_rate_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:text="@string/audio_book_playback_rate_cancel" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            style="@style/Palace.Button.Contained.Medium"
+            android:id="@+id/playback_rate_apply"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/audio_book_playback_rate_confirm" />
+    </LinearLayout>
+</LinearLayout>

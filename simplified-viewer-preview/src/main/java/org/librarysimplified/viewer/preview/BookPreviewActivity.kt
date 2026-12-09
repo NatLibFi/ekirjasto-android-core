@@ -22,8 +22,6 @@ import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.runBlocking
 import org.librarysimplified.mdc.MDCKeys
 import org.librarysimplified.r2.api.SR2Event
-import org.librarysimplified.r2.api.SR2PageNumberingMode
-import org.librarysimplified.r2.api.SR2ScrollingMode
 import org.librarysimplified.r2.api.SR2Theme
 import org.librarysimplified.r2.vanilla.SR2Controllers
 import org.librarysimplified.r2.views.SR2ReaderFragment
@@ -293,15 +291,6 @@ class BookPreviewActivity : AppCompatActivity(R.layout.activity_book_preview) {
        * Configure the global reader model. Previews have no DRM and no bookmarks; the controller
        * opens the start of the book itself.
        */
-
-      SR2ReaderModel.scrollMode =
-        if (this.accessibilityService.spokenFeedbackEnabled) {
-          SR2ScrollingMode.SCROLLING_MODE_CONTINUOUS
-        } else {
-          SR2ScrollingMode.SCROLLING_MODE_PAGINATED
-        }
-      SR2ReaderModel.perChapterNumbering =
-        SR2PageNumberingMode.WHOLE_BOOK
 
       this.subscriptions.add(SR2ReaderModel.controllerEvents.subscribe(this::onControllerEvent))
       this.subscriptions.add(SR2ReaderModel.viewCommands.subscribe(this::onViewCommandReceived))

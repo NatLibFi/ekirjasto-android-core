@@ -6,8 +6,11 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.transifex.txnative.TxNative
 import io.reactivex.disposables.CompositeDisposable
@@ -17,14 +20,12 @@ import org.librarysimplified.audiobook.api.PlayerBookmark
 import org.librarysimplified.audiobook.api.PlayerBookmarkKind
 import org.librarysimplified.audiobook.api.PlayerBookmarkMetadata
 import org.librarysimplified.audiobook.api.PlayerEvent
-import org.librarysimplified.audiobook.api.PlayerPlaybackRate
 import org.librarysimplified.audiobook.api.PlayerReadingOrderItemType
 import org.librarysimplified.audiobook.manifest.api.PlayerManifestPositionMetadata
 import org.librarysimplified.audiobook.manifest.api.PlayerMillisecondsReadingOrderItem
 import org.librarysimplified.audiobook.views.PlayerBookmarkModel
 import org.librarysimplified.audiobook.views.PlayerModel
 import org.librarysimplified.audiobook.views.PlayerModelState
-import org.librarysimplified.audiobook.views.PlayerPlaybackRateFragment
 import org.librarysimplified.audiobook.views.PlayerSleepTimerFragment
 import org.librarysimplified.audiobook.views.PlayerTOCFragment
 import org.librarysimplified.audiobook.views.PlayerViewCommand
@@ -94,6 +95,15 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   private var playbackRateRestored = false
 
   /**
+   * The rate applied while opening the player. The corresponding player event must not create a
+   * per-book preference because the user did not choose this value in the player.
+   */
+
+  private var initialPlaybackRate: Double? = null
+
+  private var currentPlaybackRate = 1.0
+
+  /**
    * The most recent playback position, cached from player events so it can be persisted as a
    * last-read bookmark when the player is left. The player only emits last-read bookmarks
    * periodically, so without this the resume point would be coarse.
@@ -146,6 +156,22 @@ class AudioBookPlayerActivity : AppCompatActivity() {
       services.requireService(LSHTTPClientType::class.java)
 
     this.setContentView(R.layout.audio_book_player_base)
+
+    this.supportFragmentManager.registerFragmentLifecycleCallbacks(
+      object : FragmentManager.FragmentLifecycleCallbacks() {
+        override fun onFragmentViewCreated(
+          fragmentManager: FragmentManager,
+          fragment: Fragment,
+          view: android.view.View,
+          savedInstanceState: Bundle?
+        ) {
+          if (fragment is PlayerTOCFragment) {
+            this@AudioBookPlayerActivity.configureTOCInsets(view)
+          }
+        }
+      },
+      false
+    )
 
     val parameters = AudioBookViewerModel.parameters
     if (parameters != null) {
@@ -457,10 +483,8 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   }
 
   /**
-   * Apply the playback rate the user last chose for this book.
-   *
-   * The rate is persisted per book by [onPlaybackRateChanged], but audiobook 24.0.0 opens every
-   * book at the default rate, so without this the saved value is written and never read.
+   * Apply the rate last chosen for this book, or the profile default when the book has no
+   * remembered rate.
    */
 
   private fun restorePlaybackRate(
@@ -468,15 +492,14 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   ) {
     try {
       val bookID = parameters.bookID.value()
-      val savedRate: PlayerPlaybackRate? =
-        this.profiles.profileCurrent()
-          .preferences()
-          .playbackRates[bookID]
+      val preferences = this.profiles.profileCurrent().preferences()
+      val rate = preferences.playbackRates[bookID]
+        ?: preferences.audioBookPlaybackDefaultRate
 
-      if (savedRate != null) {
-        this.log.debug("restoring playback rate {} for book {}", savedRate, bookID)
-        PlayerModel.setPlaybackRate(savedRate)
-      }
+      this.log.debug("applying initial playback rate {} for book {}", rate, bookID)
+      this.initialPlaybackRate = rate.speed
+      this.currentPlaybackRate = rate.speed
+      PlayerModel.setPlaybackRate(rate)
     } catch (e: Exception) {
       this.log.warn("could not restore playback rate: ", e)
     }
@@ -485,6 +508,14 @@ class AudioBookPlayerActivity : AppCompatActivity() {
   private fun onPlaybackRateChanged(
     event: PlayerEvent.PlayerEventPlaybackRateChanged
   ) {
+    this.currentPlaybackRate = event.rate.speed
+
+    val initialRate = this.initialPlaybackRate
+    this.initialPlaybackRate = null
+    if (initialRate == event.rate.speed) {
+      return
+    }
+
     val parameters = AudioBookViewerModel.parameters ?: return
     this.profiles.profileUpdate { description ->
       description.copy(
@@ -506,7 +537,7 @@ class AudioBookPlayerActivity : AppCompatActivity() {
       PlayerViewCommand.PlayerViewNavigationSleepMenuOpen ->
         this.popupFragment(PlayerSleepTimerFragment())
       PlayerViewCommand.PlayerViewNavigationPlaybackRateMenuOpen ->
-        this.popupFragment(PlayerPlaybackRateFragment())
+        this.popupFragment(PlaybackRateDialogFragment.create(this.currentPlaybackRate))
       PlayerViewCommand.PlayerViewNavigationCloseAll ->
         this.close()
       PlayerViewCommand.PlayerViewCoverImageChanged,
@@ -533,6 +564,15 @@ class AudioBookPlayerActivity : AppCompatActivity() {
     this.supportFragmentManager.beginTransaction()
       .replace(R.id.audio_book_player_fragment_holder, fragment)
       .commitAllowingStateLoss()
+  }
+
+  private fun configureTOCInsets(view: android.view.View) {
+    ViewCompat.setOnApplyWindowInsetsListener(view) { target, insets ->
+      val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+      target.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+      WindowInsetsCompat.CONSUMED
+    }
+    ViewCompat.requestApplyInsets(view)
   }
 
   private fun popupFragment(fragment: DialogFragment) {

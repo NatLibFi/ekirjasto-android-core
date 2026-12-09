@@ -13,6 +13,7 @@ import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.MenuItemCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -29,8 +30,11 @@ import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.P
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackStarted
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackStopped
 import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerEventPlaybackWaitingForAction
+import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerWaitReason.NETWORK_SETTINGS_DO_NOT_PERMIT_DOWNLOADS_OR_STREAMING
+import org.librarysimplified.audiobook.api.PlayerEvent.PlayerEventWithPosition.PlayerWaitReason.NETWORK_UNAVAILABLE
 import org.librarysimplified.audiobook.api.PlayerPauseReason
 import org.librarysimplified.audiobook.api.PlayerSleepTimer
+import org.librarysimplified.audiobook.api.PlayerSleepTimerConfiguration
 import org.librarysimplified.audiobook.api.PlayerSleepTimerEvent
 import org.librarysimplified.audiobook.api.PlayerSleepTimerEvent.PlayerSleepTimerFinished
 import org.librarysimplified.audiobook.api.PlayerSleepTimerEvent.PlayerSleepTimerStatusChanged
@@ -42,7 +46,11 @@ import org.librarysimplified.audiobook.views.PlayerViewCommand
 import org.librarysimplified.services.api.Services
 import org.nypl.simplified.books.covers.BookCoverProviderType
 import org.nypl.simplified.feeds.api.FeedEntry
+import org.nypl.simplified.profiles.controller.api.ProfilesControllerType
 import org.slf4j.LoggerFactory
+import java.util.Locale
+import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 
 /**
  * The e-kirjasto audiobook player screen.
@@ -64,7 +72,6 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private lateinit var bottomToolbar: BottomNavigationView
   private lateinit var backButton: LinearLayout
   private lateinit var coverView: ImageView
-  private lateinit var bookmarkView: ImageView
   private lateinit var titleView: TextView
   private lateinit var authorView: TextView
   private lateinit var chapterView: TextView
@@ -72,6 +79,9 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private lateinit var playPauseButton: ImageView
   private lateinit var skipForwardButton: ImageView
   private lateinit var skipBackwardButton: ImageView
+  private lateinit var skipForwardText: TextView
+  private lateinit var skipBackwardText: TextView
+  private lateinit var sleepTimerStatusText: TextView
   private lateinit var seekBar: SeekBar
   private lateinit var timeCurrentView: TextView
   private lateinit var timeRemainingView: TextView
@@ -102,7 +112,6 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.bottomToolbar = view.findViewById(R.id.audioBookBottomToolbar)
     this.backButton = view.findViewById(R.id.backButton)
     this.coverView = view.findViewById(R.id.player_cover)
-    this.bookmarkView = view.findViewById(R.id.player_bookmark)
     this.titleView = view.findViewById(R.id.player_title)
     this.authorView = view.findViewById(R.id.player_author)
     this.chapterView = view.findViewById(R.id.player_spine_element)
@@ -110,6 +119,9 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.playPauseButton = view.findViewById(R.id.player_play_button)
     this.skipForwardButton = view.findViewById(R.id.player_jump_forwards)
     this.skipBackwardButton = view.findViewById(R.id.player_jump_backwards)
+    this.skipForwardText = view.findViewById(R.id.player_jump_forwards_text)
+    this.skipBackwardText = view.findViewById(R.id.player_jump_backwards_text)
+    this.sleepTimerStatusText = view.findViewById(R.id.player_sleep_timer_status)
     this.seekBar = view.findViewById(R.id.player_progress)
     this.timeCurrentView = view.findViewById(R.id.player_time)
     this.timeRemainingView = view.findViewById(R.id.player_time_maximum)
@@ -132,7 +144,6 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
       WindowInsetsCompat.CONSUMED
     }
 
-    this.bookmarkView.alpha = 0.0f
     this.waitingView.text = ""
     this.seekBar.isEnabled = false
 
@@ -145,6 +156,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
     this.skipForwardButton.setOnClickListener { PlayerModel.skipForward() }
     this.skipBackwardButton.setOnClickListener { PlayerModel.skipBack() }
+    this.configureSkipControls()
     this.seekBar.setOnTouchListener { _, event -> this.handleTouchOnSeekbar(event) }
 
     this.toolbar.setNavigationOnClickListener {
@@ -152,10 +164,44 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
 
     this.configureToolbarMenus()
+    this.updatePlaybackRateMenu(this.initialPlaybackRate())
+    this.updateSleepTimerStatus(PlayerSleepTimer.status.configuration)
 
     this.titleView.text = PlayerModel.bookTitle
     this.authorView.text = PlayerModel.bookAuthor
     this.loadCoverImage()
+  }
+
+  private fun configureSkipControls() {
+    val profile = Services.serviceDirectory()
+      .requireService(ProfilesControllerType::class.java)
+      .profileCurrent()
+    val preferences = profile.preferences()
+    val backwardSeconds = TimeUnit.SECONDS.convert(
+      preferences.audioBookPlaybackSkipIntervalBackwardMs,
+      TimeUnit.MILLISECONDS
+    )
+    val forwardSeconds = TimeUnit.SECONDS.convert(
+      preferences.audioBookPlaybackSkipIntervalForwardMs,
+      TimeUnit.MILLISECONDS
+    )
+
+    this.skipBackwardButton.contentDescription = this.getString(
+      R.string.audio_book_accessibility_backward_seconds,
+      backwardSeconds
+    )
+    this.skipForwardButton.contentDescription = this.getString(
+      R.string.audio_book_accessibility_forward_seconds,
+      forwardSeconds
+    )
+    this.skipBackwardText.text = this.getString(
+      R.string.audio_book_skip_seconds,
+      backwardSeconds
+    )
+    this.skipForwardText.text = this.getString(
+      R.string.audio_book_skip_seconds,
+      forwardSeconds
+    )
   }
 
   /**
@@ -196,6 +242,32 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.subscriptions.dispose()
   }
 
+  private fun initialPlaybackRate(): Double {
+    val preferences = Services.serviceDirectory()
+      .requireService(ProfilesControllerType::class.java)
+      .profileCurrent()
+      .preferences()
+    val bookID = AudioBookViewerModel.parameters?.bookID?.value()
+
+    return bookID?.let(preferences.playbackRates::get)?.speed
+      ?: preferences.audioBookPlaybackDefaultRate.speed
+  }
+
+  private fun updatePlaybackRateMenu(rate: Double) {
+    val formattedRate = String.format(Locale.ROOT, "%.2f", rate).removeSuffix("0")
+    this.menuPlaybackRate.title = this.getString(
+      R.string.audiobook_player_menu_playback_rate_value,
+      formattedRate
+    )
+    MenuItemCompat.setContentDescription(
+      this.menuPlaybackRate,
+      this.getString(
+        R.string.audiobook_player_menu_playback_rate_accessibility,
+        formattedRate
+      )
+    )
+  }
+
   private fun configureToolbarMenus() {
     this.toolbar.inflateMenu(R.menu.top_toolbar_menu)
     this.bottomToolbar.inflateMenu(R.menu.bottom_toolbar_menu)
@@ -214,7 +286,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     }
 
     this.menuSleep = this.bottomToolbar.menu.findItem(R.id.player_menu_sleep)
-    this.menuSleep.title = this.resources.getString(org.librarysimplified.audiobook.views.R.string.audiobook_player_menu_sleep_title)
+    this.menuSleep.title = this.resources.getString(R.string.audiobook_player_menu_sleep_title)
     this.menuSleep.setOnMenuItemClickListener {
       PlayerModel.submitViewCommand(PlayerViewCommand.PlayerViewNavigationSleepMenuOpen)
       true
@@ -275,17 +347,29 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventPlaybackBuffering -> {
-        this.showWaiting(this.getString(R.string.audiobook_player_buffering))
+        if (event.isStreaming) {
+          this.showWaiting(this.getString(R.string.audio_book_player_buffering))
+        } else {
+          this.showCommands()
+        }
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventPlaybackPreparing -> {
-        this.showWaiting(this.getString(R.string.audiobook_player_buffering))
+        if (event.isStreaming) {
+          this.showWaiting(this.getString(R.string.audio_book_player_preparing))
+        } else {
+          this.showCommands()
+        }
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventChapterWaiting -> {
-        this.showWaiting(
-          this.getString(R.string.audiobook_player_waiting, event.readingOrderItem.index + 1)
-        )
+        val message = when (event.reason) {
+          NETWORK_SETTINGS_DO_NOT_PERMIT_DOWNLOADS_OR_STREAMING ->
+            this.getString(R.string.audio_book_player_waiting_network_settings)
+          NETWORK_UNAVAILABLE ->
+            this.getString(R.string.audio_book_player_waiting_network_unavailable)
+        }
+        this.showWaiting(message)
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventPlaybackWaitingForAction -> {
@@ -294,13 +378,17 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
         this.onEventUpdateTimeRelatedUI(event.positionMetadata)
       }
       is PlayerEventError -> {
-        this.showWaiting(this.getString(R.string.audiobook_player_error, event.errorCode))
+        this.showError(
+          this.getString(R.string.audio_book_player_error, event.errorCode)
+        )
+      }
+      is PlayerEvent.PlayerEventPlaybackRateChanged -> {
+        this.updatePlaybackRateMenu(event.rate.speed)
       }
       is PlayerEvent.PlayerEventWithPosition.PlayerEventChapterCompleted,
       is PlayerEvent.PlayerEventWithPosition.PlayerEventCreateBookmark,
       is PlayerEvent.PlayerEventDeleteBookmark,
       is PlayerEvent.PlayerEventManifestUpdated,
-      is PlayerEvent.PlayerEventPlaybackRateChanged,
       is PlayerEvent.PlayerAccessibilityEvent -> {
         // Nothing to do
       }
@@ -319,6 +407,12 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
     this.waitingView.text = message
   }
 
+  private fun showError(message: String) {
+    this.downloadingView.visibility = GONE
+    this.commandsView.visibility = INVISIBLE
+    this.waitingView.text = message
+  }
+
   private fun handleTouchOnSeekbar(event: MotionEvent?): Boolean {
     return when (event?.action) {
       MotionEvent.ACTION_DOWN -> {
@@ -328,6 +422,7 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
       MotionEvent.ACTION_UP -> {
         if (this.seekDragging) {
           this.seekDragging = false
+          this.seekBar.progress = this.seekProgressAt(event.x)
           val newOffset =
             PlayerMillisecondsAbsolute(this.positionMin.value + this.seekBar.progress.toLong())
           PlayerModel.movePlayheadToAbsoluteTime(newOffset)
@@ -371,11 +466,57 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
   private fun onSleepTimerEvent(event: PlayerSleepTimerEvent) {
     when (event) {
       PlayerSleepTimerFinished -> {
-        // Nothing to do here; the player pauses itself.
+        this.updateSleepTimerStatus(PlayerSleepTimerConfiguration.Off)
       }
       is PlayerSleepTimerStatusChanged -> {
-        // The sleep menu's countdown text is managed by the stock sleep dialog; nothing required.
+        this.updateSleepTimerStatus(event.newStatus.configuration)
       }
     }
+  }
+
+  private fun updateSleepTimerStatus(configuration: PlayerSleepTimerConfiguration) {
+    val status = when (configuration) {
+      is PlayerSleepTimerConfiguration.WithDuration ->
+        this.getString(
+          R.string.audio_book_sleep_timer_remaining_minutes,
+          configuration.duration.standardMinutes
+        )
+      PlayerSleepTimerConfiguration.EndOfChapter ->
+        this.getString(R.string.audio_book_sleep_timer_end_of_chapter)
+      PlayerSleepTimerConfiguration.Off ->
+        this.getString(R.string.audio_book_sleep_timer_off)
+    }
+
+    this.menuSleep.setIcon(
+      if (configuration == PlayerSleepTimerConfiguration.Off) {
+        R.drawable.baseline_work_24
+      } else {
+        R.drawable.baseline_work_filled_24
+      }
+    )
+
+    this.sleepTimerStatusText.text = status
+    this.sleepTimerStatusText.visibility = if (configuration == PlayerSleepTimerConfiguration.Off) {
+      INVISIBLE
+    } else {
+      VISIBLE
+    }
+  }
+
+  /**
+   * Convert a touch position into a seek-bar progress value. This is needed for taps because the
+   * platform SeekBar does not always update its progress from a tap before the custom listener
+   * handles ACTION_UP.
+   */
+
+  private fun seekProgressAt(x: Float): Int {
+    val usableWidth = this.seekBar.width - this.seekBar.paddingLeft - this.seekBar.paddingRight
+    if (usableWidth <= 0 || this.seekBar.max <= 0) {
+      return this.seekBar.progress
+    }
+
+    val position = (x - this.seekBar.paddingLeft)
+      .coerceIn(0.0f, usableWidth.toFloat())
+    return (position / usableWidth * this.seekBar.max).roundToInt()
   }
 }
