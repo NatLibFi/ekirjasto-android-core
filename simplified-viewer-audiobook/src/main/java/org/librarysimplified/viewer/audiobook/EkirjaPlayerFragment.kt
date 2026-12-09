@@ -487,6 +487,14 @@ class EkirjaPlayerFragment : Fragment(R.layout.ekirjasto_audio_player_view) {
         this.getString(R.string.audio_book_sleep_timer_off)
     }
 
+    this.menuSleep.setIcon(
+      if (configuration == PlayerSleepTimerConfiguration.Off) {
+        R.drawable.baseline_work_24
+      } else {
+        R.drawable.baseline_work_filled_24
+      }
+    )
+
     this.sleepTimerStatusText.text = status
     this.sleepTimerStatusText.visibility = if (configuration == PlayerSleepTimerConfiguration.Off) {
       INVISIBLE
