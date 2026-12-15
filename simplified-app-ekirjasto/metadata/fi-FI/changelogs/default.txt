@@ -1,10 +1,10 @@
 Kehitämme sovellusta ja korjaamme bugeja jatkuvasti. Tarkistathan, että sinulla on aina käytössäsi sovelluksen uusin versio.
 
-1.5.14
-- Äänikirjat muistavat toistonopeuden
-- Äänikirjoja voi nyt ladata taustalla
-- Sovelluksen saavutettavuutta parannettu
-- Luettelon suodattimien toimintaa korjattu
-- Lukijoiden navigointia parannettu
-- GPS-laitteistovaatimus poistettu
+1.6.0
+- Uudet äänikirjojen toistonopeuden säätimet
+- Muokattavat äänikirjojen kelausvälit 10 sekunnista minuuttiin
+- Äänikirjojen toiston, latauksen ja uniajastimen toimintaa parannettu
+- Saavutettavuutta ja äänikirjanäkymän ulkoasua parannettu
+- EPUB-lukijaa päivitetty
+- Tiliasetuksia ja asetusten palautusta parannettu
 - Bugikorjauksia
